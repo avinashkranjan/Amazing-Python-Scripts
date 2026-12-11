@@ -1,2 +1,2 @@
 beautifulsoup4==4.11.1
-Requests==2.31.0
+Requests==2.33.0

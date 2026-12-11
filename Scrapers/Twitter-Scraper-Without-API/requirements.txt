@@ -1,10 +1,10 @@
 beautifulsoup4==4.9.3
-certifi==2023.7.22
+certifi==2026.10.18
 chardet==4.0.0
-idna==2.10
+idna==3.15
 lxml==6.1.0
 PySocks==1.7.1
-requests==2.31.0
+requests==2.33.0
 snscrape==0.3.4
 soupsieve==4.0
-urllib3==1.26.5
+urllib3==2.8.0
