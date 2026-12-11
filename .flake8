@@ -1,0 +1,3 @@
+[flake8]
+max-line-length = 110
+exclude = .git,__pycache__,build,dist,*.egg-info,.venv,venv,node_modules

@@ -79,7 +79,7 @@ then review the diff of `registry.json`.
 | Workflow | Runs on | Does |
 |---|---|---|
 | `registry.yml` | PRs and pushes to `main` | `build_registry.py --check`; **every script compiles** (Python 3.12); `pytest` and a CLI smoke test on Python 3.10 and 3.14 |
-| `py_lint.yml` | PRs to `main` | Super-Linter (pylint) on **changed** Python files only |
+| `py_lint.yml` | PRs to `main` | flake8 on `amazing_scripts/`, `tools/`, `tests/`, plus error checks on scripts a PR adds or edits (moves are skipped) |
 | `codeql.yml` | pushes, PRs, weekly | CodeQL security scanning (Python, JavaScript) |
 | `labeler.yml` | PRs | labels PRs `category: <Folder>`, `aps tool`, `documentation`, `dependencies`, `github-actions` (rules in `.github/labeler.yml`) |
 | `auto-assign.yml` | issue comments | `/assign` assigns the commenter, `/unassign` removes them |
