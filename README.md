@@ -177,12 +177,12 @@ Thanks go to these **wonderful people** 👨🏻‍💻. Contributions of any ki
   <img src="https://contrib.rocks/image?repo=avinashkranjan/Amazing-Python-Scripts" />
 </a>
 
-<h2 align=center id="stargazers">🌟 Stargazers over time</h2>
+<!-- <h2 align=center id="stargazers">🌟 Stargazers over time</h2>
 
-[![Stargazers over time](https://starchart.cc/avinashkranjan/Amazing-Python-Scripts.svg)](https://starchart.cc/avinashkranjan/Amazing-Python-Scripts)
+[![Stargazers over time](https://starchart.cc/avinashkranjan/Amazing-Python-Scripts.svg)](https://starchart.cc/avinashkranjan/Amazing-Python-Scripts) -->
 
 ## License
 
-Released under the [MIT License](LICENSE).
+Released under the [GNU License](LICENSE).
 
 <h1 align=center>Happy Coding 👨‍💻</h1>
