@@ -129,7 +129,7 @@ run(script, venv=True)          # returns the script's exit code
 | [**Image Processing**](Image-Processing/) | 36 | Filters, watermarks, resizing, ASCII art and QR codes. |
 | [**Networking**](Networking/) | 27 | IP and DNS tools, speed tests, URL shorteners, servers and downloaders. |
 | [**PDF & Documents**](PDF-Documents/) | 30 | PDF, Excel, CSV, JSON and Markdown tools. |
-| [**Scrapers**](Scrapers/) | 83 | Web scrapers, price trackers and public data fetchers. |
+| [**Scrapers**](Scrapers/) | 84 | Web scrapers, price trackers and public data fetchers. |
 | [**Security & Cryptography**](Security/) | 35 | Ciphers, password tools, steganography, scanners and recon. |
 | [**Social Media**](Social-Media/) | 21 | Downloaders and tools for YouTube, Instagram, LinkedIn, Reddit and more. |
 | [**System Utilities**](System-Utilities/) | 35 | File organizers, backups, monitors, notifications and OS helpers. |

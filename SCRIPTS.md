@@ -2,7 +2,7 @@
 
 # 📜 All Scripts
 
-**718 scripts** in **18 categories**. Run any of them with `aps run <Category>/<Script>`, or browse them interactively with `aps` (see the [README](README.md) and [usage guide](docs/USAGE.md)).
+**719 scripts** in **18 categories**. Run any of them with `aps run <Category>/<Script>`, or browse them interactively with `aps` (see the [README](README.md) and [usage guide](docs/USAGE.md)).
 
 Legend: 🖥️ GUI  ·  📓 Jupyter notebook  ·  🌐 web app
 
@@ -24,7 +24,7 @@ Legend: 🖥️ GUI  ·  📓 Jupyter notebook  ·  🌐 web app
 | [Image Processing](#image-processing) | 36 | Filters, watermarks, resizing, ASCII art and QR codes. |
 | [Networking](#networking) | 27 | IP and DNS tools, speed tests, URL shorteners, servers and downloaders. |
 | [PDF & Documents](#pdf--documents) | 30 | PDF, Excel, CSV, JSON and Markdown tools. |
-| [Scrapers](#scrapers) | 83 | Web scrapers, price trackers and public data fetchers. |
+| [Scrapers](#scrapers) | 84 | Web scrapers, price trackers and public data fetchers. |
 | [Security & Cryptography](#security--cryptography) | 35 | Ciphers, password tools, steganography, scanners and recon. |
 | [Social Media](#social-media) | 21 | Downloaders and tools for YouTube, Instagram, LinkedIn, Reddit and more. |
 | [System Utilities](#system-utilities) | 35 | File organizers, backups, monitors, notifications and OS helpers. |
@@ -684,6 +684,7 @@ Legend: 🖥️ GUI  ·  📓 Jupyter notebook  ·  🌐 web app
 | [Amazon Product Scraper](Scrapers/Amazon-Product-Scraper/) | Scrape the details of a product from Amazon using Python and Beautiful Soup.The details include | `aps run Scrapers/Amazon-Product-Scraper` |
 | [Amazon Wishlist Notifier](Scrapers/Amazon-Wishlist-Notifier/) | Monitors an Amazon wishlist and emails you when item prices change. | `aps run Scrapers/Amazon-Wishlist-Notifier` |
 | [Anime Tracker](Scrapers/Anime-Tracker/) | This is a python script for giving information about the anime like information about anime , number of episodes released till date, Years active, Tags related to it. | `aps run Scrapers/Anime-Tracker` |
+| [Apple Music Scraper](Scrapers/Apple-Music-Scraper/) | A powerful unofficial scraper for extracting structured metadata from Apple Music web pages using web-scraping techniques and reverse-engineered serialized-server-data. | `aps run Scrapers/Apple-Music-Scraper` |
 | [AskUbuntu Scraper](Scrapers/AskUbuntu-Scraper/) | Create an instance of AskUbuntu class. | `aps run Scrapers/AskUbuntu-Scraper` |
 | [Automated Scraper](Scrapers/Automated-Scraper/) | For example, to scrape data from a website and check for changes every 5 minutes, you would run the following command | `aps run Scrapers/Automated-Scraper` |
 | [Bitcoin Price Tracker](Scrapers/Bitcoin-Price-Tracker/) | Prints the live Bitcoin price at a regular interval. | `aps run Scrapers/Bitcoin-Price-Tracker` |

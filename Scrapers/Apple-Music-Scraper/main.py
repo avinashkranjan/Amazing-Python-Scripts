@@ -1,7 +1,7 @@
 from bs4 import BeautifulSoup
 import requests
 import json
-from utils import convert_album_to_song_url, get_cover
+from utils import convert_album_to_song_url, get_cover, load_server_json
 from utils import safe_action_url, find_section, append_urls_from_section
 from utils import fetch_page, parse_server_data, extract_header_sections
 from utils import extract_video_header, extract_video_url, extract_urls
@@ -44,7 +44,7 @@ def room_scrape(link="https://music.apple.com/us/room/6748797380"):
         return result
 
     try:
-        data = json.loads(items_tag.text)
+        data = load_server_json(items_tag)
         sections = data[0]["data"]["sections"]
     except (KeyError, IndexError, json.JSONDecodeError):
         return result
@@ -109,7 +109,7 @@ def playlist_scrape(
         return result
 
     try:
-        data = json.loads(items_tag.text)
+        data = load_server_json(items_tag)
         sections = data[0]["data"]["sections"]
     except (KeyError, IndexError, json.JSONDecodeError):
         return result
@@ -176,7 +176,7 @@ def search(keyword="sasha sloan"):
         return result
 
     try:
-        data = json.loads(tag.text)
+        data = load_server_json(tag)
         sections = data[0]["data"]["sections"]
     except Exception:
         return result
@@ -270,7 +270,7 @@ def song_scrape(url="https://music.apple.com/us/song/california/1821538031"):
         return result
 
     try:
-        data = json.loads(tag.text)
+        data = load_server_json(tag)
         sections = data[0]["data"]["sections"]
         details = sections[0]
     except (KeyError, IndexError, json.JSONDecodeError):
@@ -547,7 +547,7 @@ def artist_scrape(url="https://music.apple.com/us/artist/king-princess/134996853
         return result
 
     try:
-        data = json.loads(tag.text)
+        data = load_server_json(tag)
         sections = data[0]["data"]["sections"]
     except (KeyError, IndexError, json.JSONDecodeError):
         return result
@@ -713,3 +713,18 @@ def test_all_functions():
         print("artist_scrape ERROR:", e)
 
     print("\n=== ALL TESTS COMPLETED ===")
+
+
+if __name__ == "__main__":
+    import sys
+
+    if sys.argv[1:] == ["--test"]:
+        test_all_functions()
+    else:
+        query = " ".join(sys.argv[1:]) or input("Search Apple Music for: ").strip()
+        results = search(query)
+        for kind in ("artists", "albums", "songs", "playlists", "videos"):
+            items = results.get(kind, [])
+            print(f"\n{kind.title()} ({len(items)})")
+            for item in items[:5]:
+                print(" -", json.dumps(item, ensure_ascii=False)[:160])

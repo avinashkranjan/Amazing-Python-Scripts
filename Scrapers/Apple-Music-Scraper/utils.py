@@ -4,6 +4,19 @@ import json
 from bs4 import BeautifulSoup
 
 
+def load_server_json(tag):
+    """
+    Load the JSON inside a serialized-server-data <script> tag.
+
+    Apple Music has served this both as a bare list and wrapped as
+    {"data": [...]}; both are returned as the list.
+    """
+    data = json.loads(tag.string or tag.get_text())
+    if isinstance(data, dict) and "data" in data:
+        data = data["data"]
+    return data
+
+
 def get_cover(url, width, height, img_format="jpg", crop_option=""):
     """
     Generate a full Apple Music artwork URL\
@@ -136,7 +149,7 @@ def get_all_singles(url="https://music.apple.com/us/artist/king-princess/1349968
         return result
 
     try:
-        data = json.loads(script_tag.text)
+        data = load_server_json(script_tag)
         sections = data[0]["data"]["sections"]
         if not sections:
             return result
@@ -229,7 +242,28 @@ def find_section(sections, key):
     for sec in sections:
         if key in sec.get("id", ""):
             return sec
+    # Apple Music renamed its section ids (e.g. "artist-detail-header-section"
+    # became "...marker.ArtistDetailHeader-..."); try the newer names too.
+    for alias in SECTION_ALIASES.get(key, ()):
+        for sec in sections:
+            if alias in sec.get("id", ""):
+                return sec
     return None
+
+
+SECTION_ALIASES = {
+    "artist-detail-header-section": (".ArtistDetailHeader-",),
+    "latest-release-and-top-songs": (".TopSongs-",),
+    "full-albums": (".Albums-",),
+    "singles": (".ArtistSingles-",),
+    "playlists": (".ArtistPlaylists-",),
+    "music-videos": (".MusicVideos-",),
+    "appears-on": (".AppearsOn-",),
+    "more-to-see": (".MoreToSee-",),
+    "more-to-hear": (".MoreToHear-",),
+    "artist-bio": (".ArtistBio", "Biography"),
+    "similar-artists": (".SimilarArtists-",),
+}
 
 
 def append_urls_from_section(section, target_list):
@@ -312,7 +346,7 @@ def parse_server_data(html):
         return None
 
     try:
-        data = json.loads(tag.text)
+        data = load_server_json(tag)
         return data[0]["data"]["sections"]
     except Exception:
         return None
