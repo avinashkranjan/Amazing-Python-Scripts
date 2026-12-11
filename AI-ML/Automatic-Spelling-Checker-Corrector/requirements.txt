@@ -1,0 +1,2 @@
+nltk==3.10.4
+pyspellchecker==0.6.2

@@ -1,0 +1,3 @@
+{
+  "description": "Notebook that forecasts gold prices with a TensorFlow/Keras neural network."
+}

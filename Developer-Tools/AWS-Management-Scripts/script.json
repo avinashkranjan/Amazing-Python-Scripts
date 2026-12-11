@@ -1,0 +1,3 @@
+{
+  "description": "Boto3 scripts that clean up and stop AWS resources such as RDS instances and snapshots."
+}

@@ -1,0 +1,14 @@
+# Keeps the GitHub Actions used by the workflows up to date.
+# (Python dependencies live in 700+ per-script requirements.txt files; Dependabot
+# security alerts still cover them without opening routine version-bump PRs.)
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "ci"
