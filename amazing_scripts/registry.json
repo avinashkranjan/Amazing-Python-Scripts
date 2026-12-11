@@ -11682,6 +11682,26 @@
    ]
   },
   {
+   "slug": "Apple-Music-Scraper",
+   "category": "Scrapers",
+   "name": "Apple Music Scraper",
+   "description": "A powerful unofficial scraper for extracting structured metadata from Apple Music web pages using web-scraping techniques and reverse-engineered serialized-server-data.",
+   "path": "Scrapers/Apple-Music-Scraper",
+   "entry": "main.py",
+   "kind": "script",
+   "args": [],
+   "requirements": "requirements.txt",
+   "packages": [
+    "beautifulsoup4",
+    "requests"
+   ],
+   "readme": "README.md",
+   "tags": [
+    "interactive"
+   ],
+   "aliases": []
+  },
+  {
    "slug": "AskUbuntu-Scraper",
    "category": "Scrapers",
    "name": "AskUbuntu Scraper",

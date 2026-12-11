@@ -4,7 +4,7 @@
 
 Web scrapers, price trackers and public data fetchers.
 
-**83 scripts.** Browse them interactively with `aps` → *Scrapers*, or list them with `aps list -c Scrapers`.
+**84 scripts.** Browse them interactively with `aps` → *Scrapers*, or list them with `aps list -c Scrapers`.
 
 Legend: 🖥️ GUI  ·  📓 Jupyter notebook  ·  🌐 web app
 
@@ -17,6 +17,7 @@ Legend: 🖥️ GUI  ·  📓 Jupyter notebook  ·  🌐 web app
 | [Amazon Product Scraper](Amazon-Product-Scraper/) | Scrape the details of a product from Amazon using Python and Beautiful Soup.The details include | `aps run Scrapers/Amazon-Product-Scraper` |
 | [Amazon Wishlist Notifier](Amazon-Wishlist-Notifier/) | Monitors an Amazon wishlist and emails you when item prices change. | `aps run Scrapers/Amazon-Wishlist-Notifier` |
 | [Anime Tracker](Anime-Tracker/) | This is a python script for giving information about the anime like information about anime , number of episodes released till date, Years active, Tags related to it. | `aps run Scrapers/Anime-Tracker` |
+| [Apple Music Scraper](Apple-Music-Scraper/) | A powerful unofficial scraper for extracting structured metadata from Apple Music web pages using web-scraping techniques and reverse-engineered serialized-server-data. | `aps run Scrapers/Apple-Music-Scraper` |
 | [AskUbuntu Scraper](AskUbuntu-Scraper/) | Create an instance of AskUbuntu class. | `aps run Scrapers/AskUbuntu-Scraper` |
 | [Automated Scraper](Automated-Scraper/) | For example, to scrape data from a website and check for changes every 5 minutes, you would run the following command | `aps run Scrapers/Automated-Scraper` |
 | [Bitcoin Price Tracker](Bitcoin-Price-Tracker/) | Prints the live Bitcoin price at a regular interval. | `aps run Scrapers/Bitcoin-Price-Tracker` |
