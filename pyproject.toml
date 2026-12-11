@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "amazing-python-scripts"
+dynamic = ["version"]
+description = "Browse, search and run 700+ Python scripts from a menu, the command line or Python."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Avinash Ranjan" }]
+keywords = ["scripts", "automation", "menu", "cli", "collection", "hacktoberfest"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Education",
+    "Topic :: Utilities",
+]
+dependencies = []  # the menu, CLI and library use only the standard library
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "flake8>=6"]
+
+[project.scripts]
+aps = "amazing_scripts.cli:main"
+amazing-scripts = "amazing_scripts.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/avinashkranjan/Amazing-Python-Scripts"
+Scripts = "https://github.com/avinashkranjan/Amazing-Python-Scripts/blob/main/SCRIPTS.md"
+Issues = "https://github.com/avinashkranjan/Amazing-Python-Scripts/issues"
+
+[tool.setuptools]
+# Only the package is installed. The script folders stay in the repository;
+# `aps fetch` downloads single scripts when there is no clone.
+packages = ["amazing_scripts"]
+
+[tool.setuptools.package-data]
+amazing_scripts = ["registry.json"]
+
+[tool.setuptools.dynamic]
+version = { attr = "amazing_scripts.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

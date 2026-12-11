@@ -1,0 +1,3 @@
+{
+  "description": "Checks an Amazon product’s price on a schedule and emails you when it drops."
+}

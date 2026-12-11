@@ -1,0 +1,41 @@
+name: 📝 Documentation
+description: Report missing, wrong or unclear documentation (READMEs, guides, docstrings)
+title: '[Docs]: '
+labels: ['documentation']
+body:
+- type: input
+  id: location
+  attributes:
+    label: Where?
+    description: File path or link, e.g. `Games/Hangman-GUI/README.md`, `CONTRIBUTING.md`, `docs/USAGE.md`.
+  validations:
+    required: true
+- type: dropdown
+  id: kind
+  attributes:
+    label: Type of problem
+    options:
+      - Missing README or section
+      - Wrong or outdated information
+      - Unclear instructions
+      - Missing requirements.txt / setup steps
+      - Typos or grammar
+      - Broken link or image
+      - Other
+  validations:
+    required: true
+- type: textarea
+  id: description
+  attributes:
+    label: What should change?
+    placeholder: Describe the problem and, if you can, the improved wording.
+  validations:
+    required: true
+- type: checkboxes
+  id: terms
+  attributes:
+    label: Record
+    options:
+      - label: I agree to follow this project's Code of Conduct
+        required: true
+      - label: I want to work on this issue

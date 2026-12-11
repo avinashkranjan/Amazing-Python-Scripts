@@ -1,30 +1,60 @@
 name: ✨ Script Addition
-description: Describe this Script you want to add
+description: Propose a new script for the collection
 title: '[Script]: '
-labels: ['⭐ goal: Script-addition']
+labels: ['enhancement', 'Python']
 body:
+- type: markdown
+  attributes:
+    value: |
+      Before proposing, please search for similar scripts with `aps search <keywords>` or in [SCRIPTS.md](https://github.com/avinashkranjan/Amazing-Python-Scripts/blob/main/SCRIPTS.md). Improving an existing script beats adding a near-duplicate.
+- type: dropdown
+  id: category
+  attributes:
+    label: Category
+    description: Where will the script live? See the [category guide](https://github.com/avinashkranjan/Amazing-Python-Scripts/blob/main/CONTRIBUTING.md#choosing-a-category).
+    options:
+      - AI-ML
+      - Algorithms
+      - Audio-Video
+      - Automation
+      - Bots
+      - Calculators
+      - Computer-Vision
+      - Desktop-Apps
+      - Developer-Tools
+      - Fun
+      - Games
+      - Image-Processing
+      - Networking
+      - PDF-Documents
+      - Scrapers
+      - Security
+      - Social-Media
+      - System-Utilities
+      - Not sure / new category
+  validations:
+    required: true
 - type: textarea
   id: Aim
   attributes:
     label: Aim
-    placeholder:  What is the objective of the Script
+    placeholder: What will the script do, and for whom?
   validations:
     required: true
 - type: textarea
-  id:  Details
+  id: Details
   attributes:
-    label:  Details
-    placeholder:  What the features will your script have
+    label: Details
+    placeholder: Features, inputs and outputs, third-party packages, anything a user needs (API keys, hardware…)
   validations:
-    required: true           
+    required: true
 - type: checkboxes
   id: terms
   attributes:
-    label: 'Record'
+    label: Record
     options:
+      - label: I searched the repository and this script does not already exist
+        required: true
       - label: I agree to follow this project's Code of Conduct
         required: true
-      - label: I'm a GSSoC'23 contributor
       - label: I want to work on this issue
-
-
