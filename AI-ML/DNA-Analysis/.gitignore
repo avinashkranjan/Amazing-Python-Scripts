@@ -1,0 +1,5 @@
+# Your genome export and the reports built from it are personal data:
+# keep them out of git.
+data/
+reports/
+*.csv

@@ -453,10 +453,10 @@ def determine_caffeine_impact(results):
             else:
                 metabolism = 'intermediate'
 
-        if r['snp_id'] == 'rs5751876' and 'sensitivity' in r['status']:
-            if 'high' in r['status']:
+        if r['snp_id'] == 'rs5751876' and 'sensitivity' in (r['status'] or ''):
+            if 'high' in (r['status'] or ''):
                 sensitivity = 'high'
-            elif 'low' in r['status']:
+            elif 'low' in (r['status'] or ''):
                 sensitivity = 'low'
             else:
                 sensitivity = 'moderate'

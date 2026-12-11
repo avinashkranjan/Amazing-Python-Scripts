@@ -639,6 +639,21 @@
    ]
   },
   {
+   "slug": "DNA-Analysis",
+   "category": "AI-ML",
+   "name": "DNA Analysis",
+   "description": "A personal genome analysis toolkit that parses raw DNA data (23andMe format) and generates detailed markdown reports across 17 health and trait categories.",
+   "path": "AI-ML/DNA-Analysis",
+   "entry": "run_all.py",
+   "kind": "script",
+   "args": [],
+   "requirements": null,
+   "packages": [],
+   "readme": "README.md",
+   "tags": [],
+   "aliases": []
+  },
+  {
    "slug": "Document-Summary-Creator",
    "category": "AI-ML",
    "name": "Document Summary Creator",

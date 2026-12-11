@@ -859,6 +859,7 @@ def main():
     for category, results in all_results.items():
         report = generate_category_report(category, results, genome)
         report_path = f"{REPORTS_PATH}/{category}/report.md"
+        os.makedirs(os.path.dirname(report_path), exist_ok=True)
         with open(report_path, 'w', encoding='utf-8') as f:
             f.write(report)
         print(f"      → {report_path}")

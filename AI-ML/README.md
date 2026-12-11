@@ -4,7 +4,7 @@
 
 Prediction models, NLP, EDA notebooks and deep learning.
 
-**95 scripts.** Browse them interactively with `aps` → *AI / Machine Learning*, or list them with `aps list -c AI-ML`.
+**96 scripts.** Browse them interactively with `aps` → *AI / Machine Learning*, or list them with `aps list -c AI-ML`.
 
 Legend: 🖥️ GUI  ·  📓 Jupyter notebook  ·  🌐 web app
 
@@ -33,6 +33,7 @@ Legend: 🖥️ GUI  ·  📓 Jupyter notebook  ·  🌐 web app
 | [Covid19 Detection Chest XRAY](Covid19-Detection-Chest-XRAY/) 🖥️ | Tkinter app that flags Covid-19 in a chest X-ray image with a trained Keras CNN. | `aps run AI-ML/Covid19-Detection-Chest-XRAY` |
 | [Cryptocurrency Intermarket Analysis ML Model](Cryptocurrency-Intermarket-Analysis-ML-Model/) 📓 | Notebook that uses technical indicators and rule-based ML to analyse how crypto prices move with other markets. | `aps run AI-ML/Cryptocurrency-Intermarket-Analysis-ML-Model` |
 | [Customer Segmentation](Customer-Segmentation/) 📓 | Notebook that groups mall customers into segments by income and spending using clustering. | `aps run AI-ML/Customer-Segmentation` |
+| [DNA Analysis](DNA-Analysis/) | A personal genome analysis toolkit that parses raw DNA data (23andMe format) and generates detailed markdown reports across 17 health and trait categories. | `aps run AI-ML/DNA-Analysis` |
 | [Document Summary Creator](Document-Summary-Creator/) | A python script to create a sentence summary | `aps run AI-ML/Document-Summary-Creator` |
 | [Dog Breed Prediction](Dog-Breed-Prediction/) 🌐 | A CNN(Convolutional Neural Network) based image classifier. | `aps run AI-ML/Dog-Breed-Prediction` |
 | [EDA Black Friday Sales](EDA-Black-Friday-Sales/) 📓 | Exploratory Data Analysis (EDA) on Black Friday sales data, for patterns, trends, and customer behavior through data visualizations and descriptive statistics. | `aps run AI-ML/EDA-Black-Friday-Sales` |

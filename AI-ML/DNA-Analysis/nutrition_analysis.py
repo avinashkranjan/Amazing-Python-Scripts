@@ -506,6 +506,7 @@ def main():
     report = generate_report(results)
 
     report_path = f"{REPORTS_PATH}/nutrition/report.md"
+    os.makedirs(os.path.dirname(report_path), exist_ok=True)
     with open(report_path, 'w', encoding='utf-8') as f:
         f.write(report)
     print(f"      → {report_path}")
