@@ -1,0 +1,3 @@
+{
+  "description": "Finds misspelled words in a text and suggests corrections using pyspellchecker."
+}

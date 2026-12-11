@@ -1,0 +1,3 @@
+{
+  "description": "Searches for a song and downloads it as MP3 using Selenium, with a desktop notification when done."
+}

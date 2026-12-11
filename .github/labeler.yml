@@ -1,0 +1,91 @@
+# Labels added to pull requests by .github/workflows/labeler.yml (actions/labeler v5).
+# One label per category folder the PR touches, plus labels for tooling and docs.
+# Keep the category list in sync with amazing_scripts/categories.py.
+
+'category: AI-ML':
+  - changed-files:
+      - any-glob-to-any-file: 'AI-ML/**'
+
+'category: Algorithms':
+  - changed-files:
+      - any-glob-to-any-file: 'Algorithms/**'
+
+'category: Audio-Video':
+  - changed-files:
+      - any-glob-to-any-file: 'Audio-Video/**'
+
+'category: Automation':
+  - changed-files:
+      - any-glob-to-any-file: 'Automation/**'
+
+'category: Bots':
+  - changed-files:
+      - any-glob-to-any-file: 'Bots/**'
+
+'category: Calculators':
+  - changed-files:
+      - any-glob-to-any-file: 'Calculators/**'
+
+'category: Computer-Vision':
+  - changed-files:
+      - any-glob-to-any-file: 'Computer-Vision/**'
+
+'category: Desktop-Apps':
+  - changed-files:
+      - any-glob-to-any-file: 'Desktop-Apps/**'
+
+'category: Developer-Tools':
+  - changed-files:
+      - any-glob-to-any-file: 'Developer-Tools/**'
+
+'category: Fun':
+  - changed-files:
+      - any-glob-to-any-file: 'Fun/**'
+
+'category: Games':
+  - changed-files:
+      - any-glob-to-any-file: 'Games/**'
+
+'category: Image-Processing':
+  - changed-files:
+      - any-glob-to-any-file: 'Image-Processing/**'
+
+'category: Networking':
+  - changed-files:
+      - any-glob-to-any-file: 'Networking/**'
+
+'category: PDF-Documents':
+  - changed-files:
+      - any-glob-to-any-file: 'PDF-Documents/**'
+
+'category: Scrapers':
+  - changed-files:
+      - any-glob-to-any-file: 'Scrapers/**'
+
+'category: Security':
+  - changed-files:
+      - any-glob-to-any-file: 'Security/**'
+
+'category: Social-Media':
+  - changed-files:
+      - any-glob-to-any-file: 'Social-Media/**'
+
+'category: System-Utilities':
+  - changed-files:
+      - any-glob-to-any-file: 'System-Utilities/**'
+
+'aps tool':
+  - changed-files:
+      - any-glob-to-any-file: ['amazing_scripts/**', 'tools/**', 'tests/**', 'pyproject.toml']
+
+'documentation':
+  - changed-files:
+      - any-glob-to-any-file: ['**/*.md', 'docs/**']
+
+'dependencies':
+  - changed-files:
+      - any-glob-to-any-file: '**/requirements*.txt'
+
+'github-actions':
+  - changed-files:
+      - any-glob-to-any-file: ['.github/**', '.husky/**']

@@ -1,0 +1,3 @@
+{
+  "description": "Turns a servo motor to the angle you type, on a Raspberry Pi (RPi.GPIO)."
+}
