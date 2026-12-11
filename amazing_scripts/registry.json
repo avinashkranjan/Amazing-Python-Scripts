@@ -7605,6 +7605,23 @@
    ]
   },
   {
+   "slug": "Pyramid-Of-Stars",
+   "category": "Fun",
+   "name": "Pyramid Of Stars",
+   "description": "Prints a centred pyramid of stars with as many rows as you ask for. A small example of nested loops and string formatting.",
+   "path": "Fun/Pyramid-Of-Stars",
+   "entry": "pyramid_of_stars.py",
+   "kind": "script",
+   "args": [],
+   "requirements": null,
+   "packages": [],
+   "readme": "README.md",
+   "tags": [
+    "interactive"
+   ],
+   "aliases": []
+  },
+  {
    "slug": "Random-Email-Generator",
    "category": "Fun",
    "name": "Random Email Generator",

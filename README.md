@@ -124,7 +124,7 @@ run(script, venv=True)          # returns the script's exit code
 | [**Computer Vision**](Computer-Vision/) | 47 | OpenCV detection, tracking, OCR and recognition. |
 | [**Desktop Apps**](Desktop-Apps/) | 26 | GUI productivity apps: clocks, to-do lists, notepads and managers. |
 | [**Developer Tools**](Developer-Tools/) | 21 | GitHub helpers, web frameworks, testing and UI toolkits. |
-| [**Fun**](Fun/) | 20 | Quotes, jokes, turtle art and other small fun scripts. |
+| [**Fun**](Fun/) | 21 | Quotes, jokes, turtle art and other small fun scripts. |
 | [**Games**](Games/) | 91 | Terminal, Tkinter and Pygame games, plus AI game agents. |
 | [**Image Processing**](Image-Processing/) | 36 | Filters, watermarks, resizing, ASCII art and QR codes. |
 | [**Networking**](Networking/) | 26 | IP and DNS tools, speed tests, URL shorteners, servers and downloaders. |
