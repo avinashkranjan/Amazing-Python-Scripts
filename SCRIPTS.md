@@ -2,7 +2,7 @@
 
 # 📜 All Scripts
 
-**715 scripts** in **18 categories**. Run any of them with `aps run <Category>/<Script>`, or browse them interactively with `aps` (see the [README](README.md) and [usage guide](docs/USAGE.md)).
+**716 scripts** in **18 categories**. Run any of them with `aps run <Category>/<Script>`, or browse them interactively with `aps` (see the [README](README.md) and [usage guide](docs/USAGE.md)).
 
 Legend: 🖥️ GUI  ·  📓 Jupyter notebook  ·  🌐 web app
 
@@ -19,7 +19,7 @@ Legend: 🖥️ GUI  ·  📓 Jupyter notebook  ·  🌐 web app
 | [Computer Vision](#computer-vision) | 47 | OpenCV detection, tracking, OCR and recognition. |
 | [Desktop Apps](#desktop-apps) | 26 | GUI productivity apps: clocks, to-do lists, notepads and managers. |
 | [Developer Tools](#developer-tools) | 21 | GitHub helpers, web frameworks, testing and UI toolkits. |
-| [Fun](#fun) | 20 | Quotes, jokes, turtle art and other small fun scripts. |
+| [Fun](#fun) | 21 | Quotes, jokes, turtle art and other small fun scripts. |
 | [Games](#games) | 91 | Terminal, Tkinter and Pygame games, plus AI game agents. |
 | [Image Processing](#image-processing) | 36 | Filters, watermarks, resizing, ASCII art and QR codes. |
 | [Networking](#networking) | 26 | IP and DNS tools, speed tests, URL shorteners, servers and downloaders. |
@@ -447,6 +447,7 @@ Legend: 🖥️ GUI  ·  📓 Jupyter notebook  ·  🌐 web app
 | [Matrix Rain Code](Fun/Matrix-Rain-Code/) | Terminal animation of the green “digital rain” from The Matrix. | `aps run Fun/Matrix-Rain-Code` |
 | [Motor Control](Fun/Motor-Control/) | Turns a servo motor to the angle you type, on a Raspberry Pi (RPi.GPIO). | `aps run Fun/Motor-Control` |
 | [National Flag](Fun/National-Flag/) 🖥️ | This is a Python script that generates an animation of the Indian national flag using the turtle module. | `aps run Fun/National-Flag` |
+| [Pyramid Of Stars](Fun/Pyramid-Of-Stars/) | Prints a centred pyramid of stars with as many rows as you ask for. A small example of nested loops and string formatting. | `aps run Fun/Pyramid-Of-Stars` |
 | [Random Email Generator](Fun/Random-Email-Generator/) | Generates any number of random email addresses and saves them to a CSV file. | `aps run Fun/Random-Email-Generator` |
 | [Random Meme From Internet](Fun/Random-Meme-From-Internet/) | This is a simple random meme generator that fetches random memes from the internet using a Meme API. Just run the code and the code is self explanatory. | `aps run Fun/Random-Meme-From-Internet` |
 | [Random Quote API](Fun/Random-Quote-API/) | requests library is used, to make HTTP requests in Python | `aps run Fun/Random-Quote-API` |

@@ -4,7 +4,7 @@
 
 Quotes, jokes, turtle art and other small fun scripts.
 
-**20 scripts.** Browse them interactively with `aps` → *Fun*, or list them with `aps list -c Fun`.
+**21 scripts.** Browse them interactively with `aps` → *Fun*, or list them with `aps list -c Fun`.
 
 Legend: 🖥️ GUI  ·  📓 Jupyter notebook  ·  🌐 web app
 
@@ -20,6 +20,7 @@ Legend: 🖥️ GUI  ·  📓 Jupyter notebook  ·  🌐 web app
 | [Matrix Rain Code](Matrix-Rain-Code/) | Terminal animation of the green “digital rain” from The Matrix. | `aps run Fun/Matrix-Rain-Code` |
 | [Motor Control](Motor-Control/) | Turns a servo motor to the angle you type, on a Raspberry Pi (RPi.GPIO). | `aps run Fun/Motor-Control` |
 | [National Flag](National-Flag/) 🖥️ | This is a Python script that generates an animation of the Indian national flag using the turtle module. | `aps run Fun/National-Flag` |
+| [Pyramid Of Stars](Pyramid-Of-Stars/) | Prints a centred pyramid of stars with as many rows as you ask for. A small example of nested loops and string formatting. | `aps run Fun/Pyramid-Of-Stars` |
 | [Random Email Generator](Random-Email-Generator/) | Generates any number of random email addresses and saves them to a CSV file. | `aps run Fun/Random-Email-Generator` |
 | [Random Meme From Internet](Random-Meme-From-Internet/) | This is a simple random meme generator that fetches random memes from the internet using a Meme API. Just run the code and the code is self explanatory. | `aps run Fun/Random-Meme-From-Internet` |
 | [Random Quote API](Random-Quote-API/) | requests library is used, to make HTTP requests in Python | `aps run Fun/Random-Quote-API` |
