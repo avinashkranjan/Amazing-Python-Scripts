@@ -4,7 +4,7 @@
 
 IP and DNS tools, speed tests, URL shorteners, servers and downloaders.
 
-**26 scripts.** Browse them interactively with `aps` → *Networking*, or list them with `aps list -c Networking`.
+**27 scripts.** Browse them interactively with `aps` → *Networking*, or list them with `aps list -c Networking`.
 
 Legend: 🖥️ GUI  ·  📓 Jupyter notebook  ·  🌐 web app
 
@@ -21,6 +21,7 @@ Legend: 🖥️ GUI  ·  📓 Jupyter notebook  ·  🌐 web app
 | [Internet Speed Test](Internet-Speed-Test/) 🖥️ | This is a Python program that measures your internet speed using the Speedtest library and displays the results in a graphical user interface (GUI) built with tkinter. | `aps run Networking/Internet-Speed-Test` |
 | [IOT](IOT/) | * Copyright (c) 2018 Intel Corporation. | `aps run Networking/IOT` |
 | [IP From Hostname](IP-From-Hostname/) | This Python script takes a URL as an input and returns the corresponding IP address | `aps run Networking/IP-From-Hostname` |
+| [M3U Link Scanner](M3U-Link-Scanner/) | A robust Python tool for testing and validating IPTV M3U stream links using multiple verification methods. | `aps run Networking/M3U-Link-Scanner` |
 | [Network Monitoring](Network-Monitoring/) | Pings a list of servers on a schedule and alerts you when one goes down. | `aps run Networking/Network-Monitoring` |
 | [Network Troubleshooter](Network-Troubleshooter/) | A CLI tool to fix corrupt IP configuaration and other network socket related issue of your Windows PC. | `aps run Networking/Network-Troubleshooter` |
 | [Pagespeed API](Pagespeed-API/) | This script generates the PageSpeed API results for a website. | `aps run Networking/Pagespeed-API` |

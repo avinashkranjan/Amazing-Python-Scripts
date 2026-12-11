@@ -10593,6 +10593,23 @@
    ]
   },
   {
+   "slug": "M3U-Link-Scanner",
+   "category": "Networking",
+   "name": "M3U Link Scanner",
+   "description": "A robust Python tool for testing and validating IPTV M3U stream links using multiple verification methods.",
+   "path": "Networking/M3U-Link-Scanner",
+   "entry": "iptv_tester.py",
+   "kind": "script",
+   "args": [],
+   "requirements": "requirements.txt",
+   "packages": [
+    "requests"
+   ],
+   "readme": "README.md",
+   "tags": [],
+   "aliases": []
+  },
+  {
    "slug": "Network-Monitoring",
    "category": "Networking",
    "name": "Network Monitoring",

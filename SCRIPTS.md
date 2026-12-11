@@ -2,7 +2,7 @@
 
 # 📜 All Scripts
 
-**717 scripts** in **18 categories**. Run any of them with `aps run <Category>/<Script>`, or browse them interactively with `aps` (see the [README](README.md) and [usage guide](docs/USAGE.md)).
+**718 scripts** in **18 categories**. Run any of them with `aps run <Category>/<Script>`, or browse them interactively with `aps` (see the [README](README.md) and [usage guide](docs/USAGE.md)).
 
 Legend: 🖥️ GUI  ·  📓 Jupyter notebook  ·  🌐 web app
 
@@ -22,7 +22,7 @@ Legend: 🖥️ GUI  ·  📓 Jupyter notebook  ·  🌐 web app
 | [Fun](#fun) | 21 | Quotes, jokes, turtle art and other small fun scripts. |
 | [Games](#games) | 91 | Terminal, Tkinter and Pygame games, plus AI game agents. |
 | [Image Processing](#image-processing) | 36 | Filters, watermarks, resizing, ASCII art and QR codes. |
-| [Networking](#networking) | 26 | IP and DNS tools, speed tests, URL shorteners, servers and downloaders. |
+| [Networking](#networking) | 27 | IP and DNS tools, speed tests, URL shorteners, servers and downloaders. |
 | [PDF & Documents](#pdf--documents) | 30 | PDF, Excel, CSV, JSON and Markdown tools. |
 | [Scrapers](#scrapers) | 83 | Web scrapers, price trackers and public data fetchers. |
 | [Security & Cryptography](#security--cryptography) | 35 | Ciphers, password tools, steganography, scanners and recon. |
@@ -617,6 +617,7 @@ Legend: 🖥️ GUI  ·  📓 Jupyter notebook  ·  🌐 web app
 | [Internet Speed Test](Networking/Internet-Speed-Test/) 🖥️ | This is a Python program that measures your internet speed using the Speedtest library and displays the results in a graphical user interface (GUI) built with tkinter. | `aps run Networking/Internet-Speed-Test` |
 | [IOT](Networking/IOT/) | * Copyright (c) 2018 Intel Corporation. | `aps run Networking/IOT` |
 | [IP From Hostname](Networking/IP-From-Hostname/) | This Python script takes a URL as an input and returns the corresponding IP address | `aps run Networking/IP-From-Hostname` |
+| [M3U Link Scanner](Networking/M3U-Link-Scanner/) | A robust Python tool for testing and validating IPTV M3U stream links using multiple verification methods. | `aps run Networking/M3U-Link-Scanner` |
 | [Network Monitoring](Networking/Network-Monitoring/) | Pings a list of servers on a schedule and alerts you when one goes down. | `aps run Networking/Network-Monitoring` |
 | [Network Troubleshooter](Networking/Network-Troubleshooter/) | A CLI tool to fix corrupt IP configuaration and other network socket related issue of your Windows PC. | `aps run Networking/Network-Troubleshooter` |
 | [Pagespeed API](Networking/Pagespeed-API/) | This script generates the PageSpeed API results for a website. | `aps run Networking/Pagespeed-API` |

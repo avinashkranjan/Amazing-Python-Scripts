@@ -127,7 +127,7 @@ run(script, venv=True)          # returns the script's exit code
 | [**Fun**](Fun/) | 21 | Quotes, jokes, turtle art and other small fun scripts. |
 | [**Games**](Games/) | 91 | Terminal, Tkinter and Pygame games, plus AI game agents. |
 | [**Image Processing**](Image-Processing/) | 36 | Filters, watermarks, resizing, ASCII art and QR codes. |
-| [**Networking**](Networking/) | 26 | IP and DNS tools, speed tests, URL shorteners, servers and downloaders. |
+| [**Networking**](Networking/) | 27 | IP and DNS tools, speed tests, URL shorteners, servers and downloaders. |
 | [**PDF & Documents**](PDF-Documents/) | 30 | PDF, Excel, CSV, JSON and Markdown tools. |
 | [**Scrapers**](Scrapers/) | 83 | Web scrapers, price trackers and public data fetchers. |
 | [**Security & Cryptography**](Security/) | 35 | Ciphers, password tools, steganography, scanners and recon. |
