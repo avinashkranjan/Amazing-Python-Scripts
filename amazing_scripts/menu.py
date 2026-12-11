@@ -33,11 +33,11 @@ def _c(code: str, text: str) -> str:
     return f"\033[{code}m{text}\033[0m" if _color_ok() else text
 
 
-bold = lambda t: _c("1", t)        # noqa: E731
-dim = lambda t: _c("2", t)         # noqa: E731
-cyan = lambda t: _c("36", t)       # noqa: E731
-green = lambda t: _c("32", t)      # noqa: E731
-yellow = lambda t: _c("33", t)     # noqa: E731
+def bold(t): return _c("1", t)        # noqa: E731
+def dim(t): return _c("2", t)         # noqa: E731
+def cyan(t): return _c("36", t)       # noqa: E731
+def green(t): return _c("32", t)      # noqa: E731
+def yellow(t): return _c("33", t)     # noqa: E731
 
 
 def _width() -> int:
@@ -119,11 +119,14 @@ class Menu:
             start = page * PAGE
             for i, s in enumerate(scripts[start:start + PAGE], start + 1):
                 where = "" if category else dim(f"[{s.category}] ")
-                tags = dim(" " + " ".join(f"#{t}" for t in s.tags if t in {"gui", "notebook", "web"}))
+                tags = dim(
+                    " " + " ".join(f"#{t}" for t in s.tags if t in {"gui", "notebook", "web"}))
                 print(f" {yellow(f'{i:>3}')}  {bold(s.name)}{tags}")
                 if s.description:
-                    print(f"       {where}{dim(_short(s.description, _width() - 8))}")
-            print(dim("\n  number open   n/p page   /text search   r random   b back   q quit"))
+                    print(
+                        f"       {where}{dim(_short(s.description, _width() - 8))}")
+            print(
+                dim("\n  number open   n/p page   /text search   r random   b back   q quit"))
             choice = self.ask()
             low = choice.lower()
             if low == "b":
@@ -135,7 +138,8 @@ class Menu:
             elif low == "r" and scripts:
                 self.detail(self.catalog.random(category))
             elif choice.startswith("/"):
-                self.listing(f"Search: {choice[1:]}", self.catalog.search(choice[1:], category))
+                self.listing(f"Search: {choice[1:]}", self.catalog.search(
+                    choice[1:], category))
             elif choice.isdigit() and 1 <= int(choice) <= len(scripts):
                 self.detail(scripts[int(choice) - 1])
 
@@ -144,7 +148,8 @@ class Menu:
             _header(s.name, s.category_info.title)
             w = _width() - 4
             if s.description:
-                print(textwrap.fill(s.description, w, initial_indent="  ", subsequent_indent="  "))
+                print(textwrap.fill(s.description, w,
+                      initial_indent="  ", subsequent_indent="  "))
                 print()
             rows = [("Folder", s.path), ("Runs", f"{s.entry}  ({s.kind})"),
                     ("Needs", s.requirements or (", ".join(s.packages) + dim("  (inferred)")
@@ -153,7 +158,8 @@ class Menu:
             for k, v in rows:
                 print(f"  {dim(f'{k:<7}')} {v}")
             print()
-            print(f"  {yellow('1')} Run        {yellow('2')} Run in its own venv (installs dependencies)")
+            print(
+                f"  {yellow('1')} Run        {yellow('2')} Run in its own venv (installs dependencies)")
             print(f"  {yellow('3')} Run with arguments   {yellow('4')} Read README   "
                   f"{yellow('5')} Open folder")
             print(dim("  b back   q quit"))
@@ -166,7 +172,8 @@ class Menu:
                     import shlex
                     args = shlex.split(self.ask("arguments "))
                 code = run(s, args, venv=(choice == "2"))
-                print(dim(f"\n[exit code {code}] Press Enter to return to the menu."))
+                print(
+                    dim(f"\n[exit code {code}] Press Enter to return to the menu."))
                 self.ask()
             elif choice == "4":
                 self.show_readme(s)
@@ -188,7 +195,8 @@ class Menu:
 
     def open_folder(self, s: Script) -> None:
         folder = locate(s)
-        opener = {"darwin": ["open"], "win32": ["explorer"]}.get(sys.platform, ["xdg-open"])
+        opener = {"darwin": ["open"], "win32": ["explorer"]}.get(sys.platform, [
+                                                                 "xdg-open"])
         try:
             subprocess.Popen([*opener, str(folder)])
         except OSError:

@@ -50,7 +50,8 @@ class Script:
     packages: List[str] = field(default_factory=list)
     readme: Optional[str] = None
     tags: List[str] = field(default_factory=list)
-    aliases: List[str] = field(default_factory=list)  # folder names before v2.0
+    # folder names before v2.0
+    aliases: List[str] = field(default_factory=list)
 
     @property
     def id(self) -> str:
@@ -145,7 +146,8 @@ class Catalog:
     @classmethod
     def load(cls, registry: Optional[Path] = None) -> "Catalog":
         """Load the bundled registry (or another registry file)."""
-        data = json.loads((registry or REGISTRY_FILE).read_text(encoding="utf-8"))
+        data = json.loads(
+            (registry or REGISTRY_FILE).read_text(encoding="utf-8"))
         return cls.from_records(data["scripts"])
 
     @classmethod
@@ -196,7 +198,8 @@ class Catalog:
             raise ScriptNotFound(name, [h.id for h in hits])
         ranked = [s.id for s in self.search(q, limit=5)]
         if not ranked:
-            close = difflib.get_close_matches(key, list(self._by_slug), n=5, cutoff=0.6)
+            close = difflib.get_close_matches(
+                key, list(self._by_slug), n=5, cutoff=0.6)
             ranked = [h.id for k in close for h in self._by_slug[k]][:5]
         raise ScriptNotFound(name, ranked)
 

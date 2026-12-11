@@ -41,12 +41,14 @@ def _print_table(scripts: Sequence[Script], show_category: bool = True) -> None:
     width = max(len(s.id if show_category else s.slug) for s in scripts)
     for s in scripts:
         ident = s.id if show_category else s.slug
-        desc = s.description if len(s.description) <= 80 else s.description[:79] + "…"
+        desc = s.description if len(
+            s.description) <= 80 else s.description[:79] + "…"
         print(f"{ident:<{width}}  {desc}")
 
 
 def _as_json(scripts: Sequence[Script]) -> None:
-    json.dump([s.to_dict() for s in scripts], sys.stdout, indent=2, ensure_ascii=False)
+    json.dump([s.to_dict() for s in scripts],
+              sys.stdout, indent=2, ensure_ascii=False)
     print()
 
 
@@ -55,14 +57,16 @@ def build_parser() -> argparse.ArgumentParser:
         prog="aps", description="Browse, search and run Amazing Python Scripts.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="Run `aps` with no arguments for the interactive menu.")
-    p.add_argument("-V", "--version", action="version", version=f"%(prog)s {__version__}")
+    p.add_argument("-V", "--version", action="version",
+                   version=f"%(prog)s {__version__}")
     sub = p.add_subparsers(dest="cmd", metavar="COMMAND")
 
     sub.add_parser("menu", help="interactive menu (default)")
 
     ls = sub.add_parser("list", help="list scripts")
     ls.add_argument("-c", "--category", type=_category)
-    ls.add_argument("--json", action="store_true", help="machine-readable output")
+    ls.add_argument("--json", action="store_true",
+                    help="machine-readable output")
 
     sub.add_parser("categories", help="list categories with script counts")
 
@@ -88,8 +92,10 @@ def build_parser() -> argparse.ArgumentParser:
                        help="use a private virtual environment with the script's dependencies")
     group.add_argument("--install", action="store_true",
                        help="pip install the dependencies into the current environment first")
-    rn.add_argument("--python", help="Python interpreter to use (default: this one)")
-    rn.add_argument("--dry-run", action="store_true", help="print the command without running it")
+    rn.add_argument(
+        "--python", help="Python interpreter to use (default: this one)")
+    rn.add_argument("--dry-run", action="store_true",
+                    help="print the command without running it")
 
     rd = sub.add_parser("random", help="pick a random script")
     rd.add_argument("-c", "--category", type=_category)
@@ -122,13 +128,16 @@ def _dispatch(args: argparse.Namespace) -> int:
 
     try:
         if args.cmd == "list":
-            scripts = catalog.in_category(args.category) if args.category else list(catalog)
-            _as_json(scripts) if args.json else _print_table(scripts, not args.category)
+            scripts = catalog.in_category(
+                args.category) if args.category else list(catalog)
+            _as_json(scripts) if args.json else _print_table(
+                scripts, not args.category)
         elif args.cmd == "categories":
             for c in catalog.categories():
                 print(f"{c.key:<18} {catalog.count(c.key):>4}  {c.description}")
         elif args.cmd == "search":
-            hits = catalog.search(" ".join(args.query), args.category, args.limit)
+            hits = catalog.search(" ".join(args.query),
+                                  args.category, args.limit)
             _as_json(hits) if args.json else _print_table(hits)
         elif args.cmd == "random":
             s = catalog.random(args.category)
@@ -155,10 +164,12 @@ def _single(args: argparse.Namespace, s: Script) -> int:
         print(f"  folder       {s.path}")
         print(f"  entry        {s.entry} ({s.kind})")
         print(f"  requirements {s.requirements or '-'}")
-        print(f"  packages     {', '.join(s.packages) or 'standard library only'}")
+        print(
+            f"  packages     {', '.join(s.packages) or 'standard library only'}")
         print(f"  tags         {', '.join(s.tags) or '-'}")
         print(f"  link         {s.url}")
-        print(f"\n  run it:  aps run {s.id}" + ("  --venv" if s.packages else ""))
+        print(f"\n  run it:  aps run {s.id}" +
+              ("  --venv" if s.packages else ""))
     elif args.cmd == "path":
         print(runner.locate(s, auto_fetch=False))
     elif args.cmd == "fetch":

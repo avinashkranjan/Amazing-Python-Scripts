@@ -21,7 +21,9 @@ for current_dir in os.listdir(ROOT_DIR):
         for current_file in os.listdir(subdir):
             COUNTER += 1
             current_file_full_path = subdir + PATH_DELIMITER + current_file
-            renamed_file_full_path = subdir + PATH_DELIMITER + current_dir + DESTINATION_FILE_DELIMITER + str(COUNTER) + '.' + current_file.split('.')[-1]
+            renamed_file_full_path = subdir + PATH_DELIMITER + current_dir + \
+                DESTINATION_FILE_DELIMITER + \
+                str(COUNTER) + '.' + current_file.split('.')[-1]
             try:
                 os.rename(current_file_full_path, renamed_file_full_path)
             except Exception as e:

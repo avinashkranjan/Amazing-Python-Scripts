@@ -32,7 +32,8 @@ def cache_dir() -> Path:
     if os.environ.get(ENV_CACHE):
         return Path(os.environ[ENV_CACHE]).expanduser()
     if sys.platform == "win32":
-        base = Path(os.environ.get("LOCALAPPDATA", Path.home() / "AppData" / "Local"))
+        base = Path(os.environ.get("LOCALAPPDATA",
+                    Path.home() / "AppData" / "Local"))
     else:
         base = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache"))
     return base / "amazing-python-scripts"
@@ -48,7 +49,8 @@ def _say(msg: str) -> None:
 def fetch(script: Script, log: Callable[[str], None] = _say) -> Path:
     """Download one script folder (git sparse checkout) into the cache."""
     if not shutil.which("git"):
-        raise RuntimeError("`git` is required to fetch scripts. Install git or clone the repo.")
+        raise RuntimeError(
+            "`git` is required to fetch scripts. Install git or clone the repo.")
     repo = cache_dir() / "repo"
     if not (repo / ".git").is_dir():
         repo.parent.mkdir(parents=True, exist_ok=True)
@@ -56,7 +58,8 @@ def fetch(script: Script, log: Callable[[str], None] = _say) -> Path:
         subprocess.run(["git", "clone", "--depth", "1", "--filter=blob:none", "--sparse",
                         REPO_URL, str(repo)], check=True)
     log(f"Fetching {script.path} ...")
-    subprocess.run(["git", "-C", str(repo), "sparse-checkout", "add", script.path], check=True)
+    subprocess.run(["git", "-C", str(repo), "sparse-checkout",
+                   "add", script.path], check=True)
     return repo / script.path
 
 
@@ -67,7 +70,8 @@ def locate(script: Script, auto_fetch: bool = True,
     if root and (root / script.path).is_dir():
         return root / script.path
     if not auto_fetch:
-        raise FileNotFoundError(f"{script.path} is not on disk; run `aps fetch {script.id}`.")
+        raise FileNotFoundError(
+            f"{script.path} is not on disk; run `aps fetch {script.id}`.")
     return fetch(script, log)
 
 
@@ -148,7 +152,8 @@ def run(script: Script, args: Sequence[str] = (), *, venv: bool = False,
     folder = locate(script, log=log)
     py = python or sys.executable
     if venv:
-        py = str(ensure_venv(script, folder, log)) if not dry_run else "<venv-python>"
+        py = str(ensure_venv(script, folder, log)
+                 ) if not dry_run else "<venv-python>"
     elif install_deps and not dry_run:
         install(*dependency_spec(script, folder), python=py, log=log)
     cmd = command_for(script, folder, py, args)

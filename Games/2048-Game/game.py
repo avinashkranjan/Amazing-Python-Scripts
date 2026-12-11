@@ -7,72 +7,72 @@ import logic
 
 # Driver code
 if __name__ == '__main__':
-	
-# calling start_game function
-# to initialize the matrix
-	mat = logic.start_game()
 
-while(True):
+    # calling start_game function
+    # to initialize the matrix
+    mat = logic.start_game()
 
-	# taking the user input
-	# for next step
-	x = input("Press the command : ")
+while (True):
 
-	# we have to move up
-	if(x == 'W' or x == 'w'):
+    # taking the user input
+    # for next step
+    x = input("Press the command : ")
 
-		# call the move_up function
-		mat, flag = logic.move_up(mat)
+    # we have to move up
+    if (x == 'W' or x == 'w'):
 
-		# get the current state and print it
-		status = logic.get_current_state(mat)
-		print(status)
+        # call the move_up function
+        mat, flag = logic.move_up(mat)
 
-		# if game not over then continue
-		# and add a new two
-		if(status == 'GAME NOT OVER'):
-			logic.add_new_2(mat)
+        # get the current state and print it
+        status = logic.get_current_state(mat)
+        print(status)
 
-		# else break the loop
-		else:
-			break
+        # if game not over then continue
+        # and add a new two
+        if (status == 'GAME NOT OVER'):
+            logic.add_new_2(mat)
 
-	# the above process will be followed
-	# in case of each type of move
-	# below
+        # else break the loop
+        else:
+            break
 
-	# to move down
-	elif(x == 'S' or x == 's'):
-		mat, flag = logic.move_down(mat)
-		status = logic.get_current_state(mat)
-		print(status)
-		if(status == 'GAME NOT OVER'):
-			logic.add_new_2(mat)
-		else:
-			break
+    # the above process will be followed
+    # in case of each type of move
+    # below
 
-	# to move left
-	elif(x == 'A' or x == 'a'):
-		mat, flag = logic.move_left(mat)
-		status = logic.get_current_state(mat)
-		print(status)
-		if(status == 'GAME NOT OVER'):
-			logic.add_new_2(mat)
-		else:
-			break
+    # to move down
+    elif (x == 'S' or x == 's'):
+        mat, flag = logic.move_down(mat)
+        status = logic.get_current_state(mat)
+        print(status)
+        if (status == 'GAME NOT OVER'):
+            logic.add_new_2(mat)
+        else:
+            break
 
-	# to move right
-	elif(x == 'D' or x == 'd'):
-		mat, flag = logic.move_right(mat)
-		status = logic.get_current_state(mat)
-		print(status)
-		if(status == 'GAME NOT OVER'):
-			logic.add_new_2(mat)
-		else:
-			break
-	else:
-		print("Invalid Key Pressed")
+    # to move left
+    elif (x == 'A' or x == 'a'):
+        mat, flag = logic.move_left(mat)
+        status = logic.get_current_state(mat)
+        print(status)
+        if (status == 'GAME NOT OVER'):
+            logic.add_new_2(mat)
+        else:
+            break
 
-	# print the matrix after each
-	# move.
-	print(mat)
+    # to move right
+    elif (x == 'D' or x == 'd'):
+        mat, flag = logic.move_right(mat)
+        status = logic.get_current_state(mat)
+        print(status)
+        if (status == 'GAME NOT OVER'):
+            logic.add_new_2(mat)
+        else:
+            break
+    else:
+        print("Invalid Key Pressed")
+
+    # print the matrix after each
+    # move.
+    print(mat)

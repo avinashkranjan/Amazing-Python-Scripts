@@ -28,7 +28,8 @@ def main():
     dispatcher.add_handler(start_handler)
 
     # Create a handler for user messages
-    message_handler = MessageHandler(Filters.text & ~Filters.command, reply_to_message)
+    message_handler = MessageHandler(
+        Filters.text & ~Filters.command, reply_to_message)
     dispatcher.add_handler(message_handler)
 
     # Start the bot and run until Ctrl+C

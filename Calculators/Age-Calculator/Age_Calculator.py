@@ -18,7 +18,8 @@ def calculate_age(birthday):
     # Days since the most recent "month-birthday" (same day-of-month as the birth date).
     anchor_year = birthday.year + (birthday.month - 1 + months) // 12
     anchor_month = (birthday.month - 1 + months) % 12 + 1
-    anchor_day = min(birthday.day, calendar.monthrange(anchor_year, anchor_month)[1])
+    anchor_day = min(birthday.day, calendar.monthrange(
+        anchor_year, anchor_month)[1])
     remaining_days = (today - date(anchor_year, anchor_month, anchor_day)).days
 
     # Return the age as a formatted string

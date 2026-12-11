@@ -91,7 +91,7 @@ app.layout = html.Div([
                             )
 
                         ],
-                        "layout":go.Layout(
+                        "layout": go.Layout(
                             title='scatter plot',
                             xaxis={'title': 'Date'},
                             yaxis={'title': 'Closing Rate'}
@@ -112,7 +112,7 @@ app.layout = html.Div([
                             )
 
                         ],
-                        "layout":go.Layout(
+                        "layout": go.Layout(
                             title='scatter plot',
                             xaxis={'title': 'Date'},
                             yaxis={'title': 'Closing Rate'}

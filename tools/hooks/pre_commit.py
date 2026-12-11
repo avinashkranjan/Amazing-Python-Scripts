@@ -35,13 +35,15 @@ LEAK_PATTERNS = [
     ("AWS access key", re.compile(r"\bAKIA[0-9A-Z]{16}\b")),
     ("GitHub token", re.compile(
         r"\b(ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{36,}\b|\bgithub_pat_[A-Za-z0-9_]{50,}")),
-    ("OpenAI / Anthropic key", re.compile(r"\bsk-(ant-|proj-)?[A-Za-z0-9_-]{32,}")),
+    ("OpenAI / Anthropic key",
+     re.compile(r"\bsk-(ant-|proj-)?[A-Za-z0-9_-]{32,}")),
     ("Slack token", re.compile(r"\bxox[abprs]-[A-Za-z0-9-]{10,}")),
     ("Google API key", re.compile(r"\bAIza[0-9A-Za-z_-]{35}\b")),
     ("Telegram bot token", re.compile(r"\b\d{8,10}:AA[0-9A-Za-z_-]{33}\b")),
     ("private key", re.compile(r"-----BEGIN (RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----")),
 ]
-GENERATED = ["amazing_scripts/registry.json", "SCRIPTS.md", "README.md", "docs/MIGRATION.md"]
+GENERATED = ["amazing_scripts/registry.json",
+             "SCRIPTS.md", "README.md", "docs/MIGRATION.md"]
 
 
 def git(*args: str) -> str:
@@ -91,7 +93,8 @@ def check_leaks() -> List[str]:
     """Report the file and the *kind* of credential found; never the matched text."""
     problems = []
     current = ""
-    diff = git("diff", "--cached", "-U0", "--no-color", "--find-renames", "--diff-filter=ACMR")
+    diff = git("diff", "--cached", "-U0", "--no-color",
+               "--find-renames", "--diff-filter=ACMR")
     for line in diff.splitlines():
         if line.startswith("+++ b/"):
             current = line[6:]
@@ -119,7 +122,8 @@ def check_python(files: List[str]) -> List[str]:
                                  text=True, cwd=ROOT, env={**os.environ,
                                                            "PYTHONPYCACHEPREFIX": tmp})
             if res.returncode:
-                problems.append(res.stderr.strip().splitlines()[-1] + f"  ({f})")
+                problems.append(res.stderr.strip().splitlines()
+                                [-1] + f"  ({f})")
     return problems
 
 
@@ -152,7 +156,8 @@ def main() -> int:
     files, all_paths = staged_files(), staged_files(include_renames=True)
     if not all_paths:
         return 0
-    problems = check_files(files, all_paths) + check_leaks() + check_python(files)
+    problems = check_files(files, all_paths) + \
+        check_leaks() + check_python(files)
     if not problems:
         problems = refresh_registry(all_paths)
     if problems:

@@ -11,8 +11,7 @@ class BasicMathOperationsTesting(unittest.TestCase):
     # Constructor is written which can be used to initialize the various class variable that is required to use throughout this class a variable that is declared inside the constructor of a class can be used across the scope of that particular class
     # (No __init__ override: unittest.TestCase.__init__ sets up the assert helpers.)
 
-
-# A function is written  in which the user is asked for two numbers on which the addition operation is performed,  once the user provides the two numbers on which the addition operation is need to perform,  that particular operation is performed on the provided two numbers and the result of that operation is stored in a resultant variable  and that resultant variable is returned as the return value of this function,  and then this return value can be used in various test function which will validate or test the particular operation performed by this function is correct or not by using various inbuilt methods of the test case class
+    # A function is written  in which the user is asked for two numbers on which the addition operation is performed,  once the user provides the two numbers on which the addition operation is need to perform,  that particular operation is performed on the provided two numbers and the result of that operation is stored in a resultant variable  and that resultant variable is returned as the return value of this function,  and then this return value can be used in various test function which will validate or test the particular operation performed by this function is correct or not by using various inbuilt methods of the test case class
 
     def perform_addition(self):
         operation_name = "addition"

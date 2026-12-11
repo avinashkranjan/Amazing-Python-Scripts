@@ -1,5 +1,6 @@
 from state import finding
 
+
 def detect_tech(state):
     page = state["page"]
     headers = page["headers"]

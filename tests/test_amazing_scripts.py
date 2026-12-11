@@ -24,7 +24,8 @@ def catalog():
 
 
 def test_registry_covers_every_category_folder(catalog):
-    on_disk = {f"{c}/{p.name}" for c in CATEGORIES for p in (ROOT / c).iterdir() if p.is_dir()}
+    on_disk = {
+        f"{c}/{p.name}" for c in CATEGORIES for p in (ROOT / c).iterdir() if p.is_dir()}
     assert {s.id for s in catalog} == on_disk
 
 
@@ -54,7 +55,8 @@ def test_get_accepts_many_spellings(catalog, name):
 def test_get_resolves_pre_2_0_folder_names(catalog):
     assert catalog.get("Hangman-Game").id == "Games/Hangman"
     assert catalog.get("9_Typesof_Hash_Craker").id == "Security/Hash-Cracker"
-    assert catalog.get("Webcam-(imgcap)").id == "Audio-Video/Webcam-Image-Capture"
+    assert catalog.get(
+        "Webcam-(imgcap)").id == "Audio-Video/Webcam-Image-Capture"
 
 
 def test_get_unknown_suggests(catalog):
@@ -95,7 +97,8 @@ def test_parse_readme_skips_noise(tmp_path):
 def test_choose_entry_prefers_main(tmp_path):
     for name in ("helpers.py", "main.py", "config.py"):
         (tmp_path / name).write_text("print(1)\n")
-    assert choose_entry(tmp_path, sorted(tmp_path.glob("*.py"))).name == "main.py"
+    assert choose_entry(tmp_path, sorted(
+        tmp_path.glob("*.py"))).name == "main.py"
 
 
 def test_choose_entry_uses_folder_name(tmp_path):
@@ -103,11 +106,13 @@ def test_choose_entry_uses_folder_name(tmp_path):
     folder.mkdir()
     for name in ("pdf_merger.py", "other.py"):
         (folder / name).write_text("x = 1\n")
-    assert choose_entry(folder, sorted(folder.glob("*.py"))).name == "pdf_merger.py"
+    assert choose_entry(folder, sorted(folder.glob("*.py"))
+                        ).name == "pdf_merger.py"
 
 
 def test_imports_of_handles_syntax_errors():
-    assert imports_of("import requests\nfrom bs4 import X\nprint 'py2'\n") >= {"requests", "bs4"}
+    assert imports_of("import requests\nfrom bs4 import X\nprint 'py2'\n") >= {
+        "requests", "bs4"}
 
 
 def test_describe_script_folder(tmp_path):
@@ -117,12 +122,14 @@ def test_describe_script_folder(tmp_path):
                                     "name = input('Name? ')\n")
     (folder / "helper.py").write_text("")
     (folder / "README.md").write_text("# Tiny\n\nA tiny pygame game about dodging falling blocks.\n")
-    (folder / "script.json").write_text(json.dumps({"entry": "game.py", "tags": ["fun"]}))
+    (folder /
+     "script.json").write_text(json.dumps({"entry": "game.py", "tags": ["fun"]}))
     rec = describe(folder, tmp_path)
     assert rec["path"] == "Games/Tiny-Game"
     assert rec["name"] == "Tiny Game"
     assert rec["entry"] == "game.py"
-    assert rec["packages"] == ["pygame"]           # stdlib and local modules excluded
+    # stdlib and local modules excluded
+    assert rec["packages"] == ["pygame"]
     assert set(rec["tags"]) >= {"gui", "interactive", "fun"}
     assert rec["description"].startswith("A tiny pygame game")
 
@@ -142,7 +149,8 @@ def test_cli_unknown_script_exit_code(capsys):
 
 
 def test_cli_run_dry_run_passes_args_after_double_dash(capsys):
-    assert cli.main(["run", "Security/Password-Generator", "--dry-run", "--", "--length", "9"]) == 0
+    assert cli.main(["run", "Security/Password-Generator",
+                    "--dry-run", "--", "--length", "9"]) == 0
     out = capsys.readouterr().out.strip()
     assert out.endswith("--length 9")
     assert "Password-Generator" in out
@@ -180,7 +188,8 @@ def test_run_executes_in_script_folder(tmp_path, monkeypatch):
 def test_dependency_spec_prefers_requirements(tmp_path, catalog):
     script = replace(catalog.get("Games/Hangman-GUI"), packages=["pygame"])
     args, inferred = runner.dependency_spec(script, tmp_path)
-    assert args == ["pygame"] and inferred          # no requirements.txt: inferred packages
+    # no requirements.txt: inferred packages
+    assert args == ["pygame"] and inferred
     (tmp_path / "requirements.txt").write_text("requests\n")
     args, inferred = runner.dependency_spec(replace(script, requirements="requirements.txt"),
                                             tmp_path)

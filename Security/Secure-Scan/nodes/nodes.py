@@ -74,7 +74,6 @@ def route_intake(state: ScanState) -> str:
     return "scope_check" if state.get("url") else "followup"
 
 
-
 def scope_check(state: ScanState) -> dict:
     """Validate a target URL before allowing the browser to open it."""
     url = state.get("url", "").strip()
@@ -275,7 +274,8 @@ def render_report(report: dict) -> str:
 
     output.extend([
         line,
-        f"JSON saved to {report['saved_to']}" if report.get("saved_to") else "",
+        f"JSON saved to {report['saved_to']}" if report.get(
+            "saved_to") else "",
         line,
     ])
 

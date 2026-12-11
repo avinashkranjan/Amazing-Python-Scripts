@@ -4,7 +4,6 @@ from langchain_core.messages import HumanMessage
 import nodes.nodes as nodes
 
 
-
 def test_intake_extracts_url_and_resets_findings():
     result = nodes.intake({
         "messages": [

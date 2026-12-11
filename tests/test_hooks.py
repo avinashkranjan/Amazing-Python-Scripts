@@ -31,7 +31,8 @@ commit_msg = _load("commit_msg")
     ("Games/X/environment.py", False),
 ])
 def test_blocked_names(path, blocked):
-    hit = bool(pre_commit.BLOCKED_NAMES.search(path)) and not pre_commit.ALLOWED_NAMES.search(path)
+    hit = bool(pre_commit.BLOCKED_NAMES.search(path)
+               ) and not pre_commit.ALLOWED_NAMES.search(path)
     assert hit is blocked
 
 
@@ -39,10 +40,12 @@ def test_blocked_names(path, blocked):
     ('token = "ghp_' + "a" * 36 + '"', "GitHub token"),
     ("key = 'AKIA" + "ABCDEFGHIJKLMNOP" + "'", "AWS access key"),
     ("OPENAI_API_KEY = 'sk-proj-" + "x" * 40 + "'", "OpenAI / Anthropic key"),
-    ("-----BEGIN RSA " + "PRIVATE KEY-----", "private key"),  # split so the hook ignores it
+    # split so the hook ignores it
+    ("-----BEGIN RSA " + "PRIVATE KEY-----", "private key"),
 ])
 def test_secret_patterns_match(line, kind):
-    assert any(label == kind and rx.search(line) for label, rx in pre_commit.LEAK_PATTERNS)
+    assert any(label == kind and rx.search(line)
+               for label, rx in pre_commit.LEAK_PATTERNS)
 
 
 @pytest.mark.parametrize("line", [

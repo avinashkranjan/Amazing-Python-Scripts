@@ -58,7 +58,8 @@ PIP_NAMES: Dict[str, str] = {
 GUI_MODULES = {"tkinter", "Tkinter", "customtkinter", "ttkbootstrap", "pygame",
                "PyQt5", "PyQt6", "PySide2", "PySide6", "kivy", "wx", "turtle",
                "pygame_gui", "arcade", "pyglet", "ursina", "flet", "eel"}
-WEB_MODULES = {"flask", "django", "fastapi", "streamlit", "gradio", "dash", "bottle"}
+WEB_MODULES = {"flask", "django", "fastapi",
+               "streamlit", "gradio", "dash", "bottle"}
 
 _IGNORED_DIRS = {"__pycache__", ".git", "venv", ".venv", "env", "node_modules",
                  "migrations", "tests", "test", "static", "templates", "assets",
@@ -67,13 +68,15 @@ _NON_ENTRY = re.compile(
     r"^(setup|conftest|__init__|config|configs?|settings|constants|utils?|helpers?|"
     r"secrets?|credentials|keys?|creds?|wsgi|asgi|urls|models|forms|admin|apps|views|"
     r"serializers|words|data|test_.*|.*_test|tests?)\.py$", re.I)
-_PREFERRED = ["main.py", "app.py", "run.py", "__main__.py", "script.py", "start.py", "gui.py"]
+_PREFERRED = ["main.py", "app.py", "run.py",
+              "__main__.py", "script.py", "start.py", "gui.py"]
 _README = re.compile(r"^readme(\.(md|markdown|txt|rst))?$", re.I)
 _REQ = re.compile(r"^requirements?([-_.]\w+)?\.txt$", re.I)
 
 
 def stdlib_modules() -> Set[str]:
-    names = set(getattr(sys, "stdlib_module_names", ())) | set(sys.builtin_module_names)
+    names = set(getattr(sys, "stdlib_module_names", ())
+                ) | set(sys.builtin_module_names)
     if not names:  # Python < 3.10 fallback: a small, common subset.
         names = {"os", "sys", "re", "json", "time", "datetime", "random", "math",
                  "subprocess", "pathlib", "shutil", "tkinter", "turtle", "csv",
@@ -311,7 +314,8 @@ def choose_entry(folder: Path, files: List[Path]) -> Optional[Path]:
 
 def find_requirements(folder: Path) -> Optional[Path]:
     for depth_glob in ("*", "*/*"):
-        hits = sorted(p for p in folder.glob(depth_glob) if p.is_file() and _REQ.match(p.name))
+        hits = sorted(p for p in folder.glob(depth_glob)
+                      if p.is_file() and _REQ.match(p.name))
         if hits:
             plain = [p for p in hits if p.name.lower() == "requirements.txt"]
             return (plain or hits)[0]
@@ -344,7 +348,8 @@ def describe(folder: Path, root: Path) -> Dict[str, object]:
     readme = find_readme(folder)
     info = parse_readme(readme) if readme else {}
     files = _python_files(folder)
-    notebooks = sorted(folder.glob("*.ipynb")) + sorted(folder.glob("*/*.ipynb"))
+    notebooks = sorted(folder.glob("*.ipynb")) + \
+        sorted(folder.glob("*/*.ipynb"))
 
     kind = "script"
     entry: Optional[Path]
@@ -387,7 +392,7 @@ def describe(folder: Path, root: Path) -> Dict[str, object]:
         tags.add("interactive")
 
     req = find_requirements(folder)
-    rel = lambda p: p.relative_to(folder).as_posix() if p else None  # noqa: E731
+    def rel(p): return p.relative_to(folder).as_posix() if p else None  # noqa: E731
     return {
         "slug": slug,
         "category": category,

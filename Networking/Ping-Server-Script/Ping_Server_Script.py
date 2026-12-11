@@ -42,7 +42,8 @@ def check_sites(site_list, chat_id):
         if r.status_code == 200:
             send_telegram_message(chat_id, site + " returned 200")
         else:
-            send_telegram_message(chat_id, "Oops " + site + " is not available at the moment")
+            send_telegram_message(
+                chat_id, "Oops " + site + " is not available at the moment")
             send_twilio_sms("#####", "The " + site + " is not responding now")
             make_twilio_call('############')
 
