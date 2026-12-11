@@ -1,0 +1,3 @@
+{
+  "description": "Streamlit app that drafts a YouTube video script from a topic and target length using an LLM."
+}

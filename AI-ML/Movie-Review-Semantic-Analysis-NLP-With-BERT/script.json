@@ -1,0 +1,3 @@
+{
+  "description": "Notebook that fine-tunes BERT (via ktrain) to classify IMDb movie reviews as positive or negative."
+}

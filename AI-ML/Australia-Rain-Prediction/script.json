@@ -1,0 +1,3 @@
+{
+  "description": "Notebook that predicts next-day rain in Australia from weather data, comparing scikit-learn and XGBoost models."
+}

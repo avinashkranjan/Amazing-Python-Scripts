@@ -1,0 +1,3 @@
+{
+  "description": "Finds hidden pages on a website by trying paths from a wordlist, in parallel."
+}

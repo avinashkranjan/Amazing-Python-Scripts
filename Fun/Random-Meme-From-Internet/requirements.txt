@@ -1,0 +1,2 @@
+Pillow==13.0.0
+Requests==2.33.0
