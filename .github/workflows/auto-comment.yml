@@ -1,60 +1,41 @@
 name: Auto Comment
+
+# Friendly comments on new, assigned and closed issues and on new and merged PRs.
+# pull_request_target lets the comment be posted on PRs from forks; the PR's
+# code is never checked out, so this is safe.
+
 on:
   issues:
-    types:
-      - opened
-      - closed
-      - assigned
-  pull_request:
-    types:
-      - opened
-      - closed
+    types: [opened, closed, assigned]
+  pull_request_target:
+    types: [opened, closed]
+
+permissions:
+  issues: write
+  pull-requests: write
 
 jobs:
-  run:
+  comment:
     runs-on: ubuntu-latest
     steps:
-      - name: Auto Comment on Issues Opened
-        uses: wow-actions/auto-comment@v1
+      - uses: wow-actions/auto-comment@v1
         with:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           issuesOpened: |
-            👋 @{{ author }}
-
-            Thank you for raising an issue. We will investigate into the matter and get back to you as soon as possible.
-
-            Please make sure you have given us as much context as possible.
-
-      - name: Auto Comment on Issues Closed
-        uses: wow-actions/auto-comment@v1
-        with:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          issuesClosed: |
-            👋 @{{ author }} This issue is closed.
-
-      - name: Auto Comment on Pull Request Merged
-        uses: wow-actions/auto-comment@v1
-        with:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          pullRequestMerged: |
-            👋 @{{ author }} 🎉 Congrats on your merged pull request! Thanks for the valuable contribution! 👏🎉 Congrats on your merged pull request! Thanks for the valuable contribution! 👏
-
-      - name: Auto Comment on Pull Request Opened
-        uses: wow-actions/auto-comment@v1
-        with:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          pullRequestOpened: |
-            Hello👋 @{{ author }}, I hope you are doing well!
-            <br>
-            Thank you for raising your pull request and contributing to our Community 🎉
-
-            Please make sure you have followed our contributing guidelines. We will review it as soon as possible.
-
-      - name: Auto Comment on Issues Assigned
-        uses: wow-actions/auto-comment@v1
-        with:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+            👋 @{{ author }}, thank you for raising an issue! We will look into it as soon as possible.
+            Please make sure you have given us as much context as you can.
+            Looking for something to run right now? Try `aps search <keywords>`.
           issuesAssigned: |
-            Hello @{{ author }}, thank you for raising an issue. 🙌 I have assigned the issue to you. You can now start working on it. If you encounter any problems, please feel free to connect with us. 👍
+            Hello @{{ author }}, the issue is assigned to you. 🙌 You can start working on it now.
+            Please read [CONTRIBUTING.md](https://github.com/avinashkranjan/Amazing-Python-Scripts/blob/main/CONTRIBUTING.md) before opening your pull request.
+          issuesClosed: |
+            👋 @{{ author }}, this issue is now closed. Thanks for helping improve the project!
+          pullRequestOpened: |
+            Hello 👋 @{{ author }}, thank you for your pull request and for contributing to the community! 🎉
+            Before review, please check that:
+            - the script is in its own `<Category>/<Script-Name>/` folder with a `README.md` and `requirements.txt`
+            - you ran `python tools/build_registry.py` and committed the generated files
 
-      
+            We will review it as soon as possible.
+          pullRequestMerged: |
+            👋 @{{ author }} 🎉 Congrats on your merged pull request! Thanks for the valuable contribution! 👏

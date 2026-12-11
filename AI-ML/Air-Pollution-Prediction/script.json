@@ -1,0 +1,3 @@
+{
+  "description": "Fetches air-quality readings for your city from an API and plots the pollutant levels."
+}

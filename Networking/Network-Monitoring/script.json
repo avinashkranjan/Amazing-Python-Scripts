@@ -1,0 +1,3 @@
+{
+  "description": "Pings a list of servers on a schedule and alerts you when one goes down."
+}

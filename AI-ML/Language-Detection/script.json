@@ -1,0 +1,3 @@
+{
+  "description": "Flask web app that detects the language of a text with a trained classifier and translates it."
+}

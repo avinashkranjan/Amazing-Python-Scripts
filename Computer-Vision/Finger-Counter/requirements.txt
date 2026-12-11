@@ -1,0 +1,2 @@
+opencv_python==4.8.1.78
+mediapipe==0.8.3.1

@@ -1,0 +1,3 @@
+{
+  "description": "FastAPI service that indexes audio clips and finds similar sounds with the Milvus vector database."
+}
