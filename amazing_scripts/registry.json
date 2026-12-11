@@ -12661,6 +12661,25 @@
    ]
   },
   {
+   "slug": "Nutritional-Facts",
+   "category": "Scrapers",
+   "name": "Nutritional Facts",
+   "description": "Use this script to retrieve the nutritional information of your favorite food items!",
+   "path": "Scrapers/Nutritional-Facts",
+   "entry": "nutrition.py",
+   "kind": "script",
+   "args": [],
+   "requirements": "requirements.txt",
+   "packages": [
+    "requests"
+   ],
+   "readme": "README.md",
+   "tags": [
+    "interactive"
+   ],
+   "aliases": []
+  },
+  {
    "slug": "Pixabay-Scraper",
    "category": "Scrapers",
    "name": "Pixabay Scraper",

@@ -1,3 +1,5 @@
+import os
+
 import requests
 '''
 Nutritional Info Script
@@ -6,6 +8,10 @@ The script will be able to retrieve the nutrional facts about foods
 using the CalorieNinjas API. Users can enter a food query and receive detailed
 nutrional facts like calories, protein, fat etc.
 '''
+
+
+# Your CalorieNinjas API key, read from the environment (see README.md)
+API_KEY = os.environ.get("CALORIENINJAS_API_KEY", "")
 
 
 # Function to get the nutrition info of the food item
@@ -21,12 +27,17 @@ def get_nutrition_info(food: str):
     '''
 
     # API Call URL
-    api_url = f"https://api.calorieninjas.com/v1/nutrition?query={food}"
+    api_url = "https://api.calorieninjas.com/v1/nutrition"
 
     # Request call to send to API,
-    # Takes in the api url, headers with api-key and a timeout 
+    # Takes in the api url, the query, headers with api-key and a timeout
     # so the request doesn't run forever
-    response = requests.get(api_url, headers={"X-API-key": "YOUR-API-KEY"}, timeout=30)
+    response = requests.get(
+        api_url,
+        params={"query": food},
+        headers={"X-Api-Key": API_KEY},
+        timeout=30,
+    )
 
     # Checking if the request was a 200 or an error.
     if response.status_code == requests.codes.ok:
@@ -62,6 +73,10 @@ def main():
         Infintely prompts user for food queries
         until user quits
     '''
+
+    if not API_KEY:
+        print("Set the CALORIENINJAS_API_KEY environment variable first (see README.md).")
+        return
 
     # main loop
     while True:

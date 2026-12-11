@@ -2,7 +2,7 @@
 
 # 📜 All Scripts
 
-**716 scripts** in **18 categories**. Run any of them with `aps run <Category>/<Script>`, or browse them interactively with `aps` (see the [README](README.md) and [usage guide](docs/USAGE.md)).
+**717 scripts** in **18 categories**. Run any of them with `aps run <Category>/<Script>`, or browse them interactively with `aps` (see the [README](README.md) and [usage guide](docs/USAGE.md)).
 
 Legend: 🖥️ GUI  ·  📓 Jupyter notebook  ·  🌐 web app
 
@@ -24,7 +24,7 @@ Legend: 🖥️ GUI  ·  📓 Jupyter notebook  ·  🌐 web app
 | [Image Processing](#image-processing) | 36 | Filters, watermarks, resizing, ASCII art and QR codes. |
 | [Networking](#networking) | 26 | IP and DNS tools, speed tests, URL shorteners, servers and downloaders. |
 | [PDF & Documents](#pdf--documents) | 30 | PDF, Excel, CSV, JSON and Markdown tools. |
-| [Scrapers](#scrapers) | 82 | Web scrapers, price trackers and public data fetchers. |
+| [Scrapers](#scrapers) | 83 | Web scrapers, price trackers and public data fetchers. |
 | [Security & Cryptography](#security--cryptography) | 35 | Ciphers, password tools, steganography, scanners and recon. |
 | [Social Media](#social-media) | 21 | Downloaders and tools for YouTube, Instagram, LinkedIn, Reddit and more. |
 | [System Utilities](#system-utilities) | 35 | File organizers, backups, monitors, notifications and OS helpers. |
@@ -729,6 +729,7 @@ Legend: 🖥️ GUI  ·  📓 Jupyter notebook  ·  🌐 web app
 | [Monster Jobs Scraper](Scrapers/Monster-Jobs-Scraper/) | Running this Script would allow the user to scrape job openings from Monster jobs, based on their choice of location, job role, company or designation. | `aps run Scrapers/Monster-Jobs-Scraper` |
 | [News Scraper](Scrapers/News-Scraper/) | This Script is used to get top 10 headlines from India Today based on the category entered by user and stores it in a CSV file. | `aps run Scrapers/News-Scraper` |
 | [NSE Stocks GUI](Scrapers/NSE-Stocks-GUI/) 🖥️ | Running this Script would allow the user to go through NSE Stock data scraped from NSE Website, based on their choice of available categories. | `aps run Scrapers/NSE-Stocks-GUI` |
+| [Nutritional Facts](Scrapers/Nutritional-Facts/) | Use this script to retrieve the nutritional information of your favorite food items! | `aps run Scrapers/Nutritional-Facts` |
 | [Pixabay Scraper](Scrapers/Pixabay-Scraper/) | This scraper class scrapes and returns the images data from the pixabay. The user can input the specific query and the data would be returned to the user in list/JSON format. | `aps run Scrapers/Pixabay-Scraper` |
 | [PlayStore Scraper](Scrapers/PlayStore-Scraper/) | This script helps to scrape Google Playstore for a desired query relating to apps to obtain all relevant data regarding the resulting apps. | `aps run Scrapers/PlayStore-Scraper` |
 | [Price Comparison And Checker](Scrapers/Price-Comparison-And-Checker/) | This python script can automatically search for an item across Amazon, Flipkart and other online shopping websites and after performing comparisons, find the cheapest price available. | `aps run Scrapers/Price-Comparison-And-Checker` |

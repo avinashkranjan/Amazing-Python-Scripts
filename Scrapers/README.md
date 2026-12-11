@@ -4,7 +4,7 @@
 
 Web scrapers, price trackers and public data fetchers.
 
-**82 scripts.** Browse them interactively with `aps` → *Scrapers*, or list them with `aps list -c Scrapers`.
+**83 scripts.** Browse them interactively with `aps` → *Scrapers*, or list them with `aps list -c Scrapers`.
 
 Legend: 🖥️ GUI  ·  📓 Jupyter notebook  ·  🌐 web app
 
@@ -63,6 +63,7 @@ Legend: 🖥️ GUI  ·  📓 Jupyter notebook  ·  🌐 web app
 | [Monster Jobs Scraper](Monster-Jobs-Scraper/) | Running this Script would allow the user to scrape job openings from Monster jobs, based on their choice of location, job role, company or designation. | `aps run Scrapers/Monster-Jobs-Scraper` |
 | [News Scraper](News-Scraper/) | This Script is used to get top 10 headlines from India Today based on the category entered by user and stores it in a CSV file. | `aps run Scrapers/News-Scraper` |
 | [NSE Stocks GUI](NSE-Stocks-GUI/) 🖥️ | Running this Script would allow the user to go through NSE Stock data scraped from NSE Website, based on their choice of available categories. | `aps run Scrapers/NSE-Stocks-GUI` |
+| [Nutritional Facts](Nutritional-Facts/) | Use this script to retrieve the nutritional information of your favorite food items! | `aps run Scrapers/Nutritional-Facts` |
 | [Pixabay Scraper](Pixabay-Scraper/) | This scraper class scrapes and returns the images data from the pixabay. The user can input the specific query and the data would be returned to the user in list/JSON format. | `aps run Scrapers/Pixabay-Scraper` |
 | [PlayStore Scraper](PlayStore-Scraper/) | This script helps to scrape Google Playstore for a desired query relating to apps to obtain all relevant data regarding the resulting apps. | `aps run Scrapers/PlayStore-Scraper` |
 | [Price Comparison And Checker](Price-Comparison-And-Checker/) | This python script can automatically search for an item across Amazon, Flipkart and other online shopping websites and after performing comparisons, find the cheapest price available. | `aps run Scrapers/Price-Comparison-And-Checker` |
