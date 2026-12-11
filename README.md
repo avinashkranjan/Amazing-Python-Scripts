@@ -115,7 +115,7 @@ run(script, venv=True)          # returns the script's exit code
 
 | Category | Scripts | What's inside |
 |---|---:|---|
-| [**AI / Machine Learning**](AI-ML/) | 95 | Prediction models, NLP, EDA notebooks and deep learning. |
+| [**AI / Machine Learning**](AI-ML/) | 96 | Prediction models, NLP, EDA notebooks and deep learning. |
 | [**Algorithms & Data Structures**](Algorithms/) | 20 | Sorting, searching, linked lists, stacks, queues and visualizers. |
 | [**Audio & Video**](Audio-Video/) | 26 | Record, convert, edit and play audio and video. |
 | [**Automation**](Automation/) | 31 | Email, SMS, browser automation, voice assistants and scheduled tasks. |
