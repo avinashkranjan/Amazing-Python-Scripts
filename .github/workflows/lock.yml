@@ -9,7 +9,7 @@
         runs-on: ubuntu-latest
         steps:
           - name: Lock issues
-            uses: dessant/repo-lockdown@v3
+            uses: dessant/repo-lockdown@v5
             with:
               close-issue: false
               exclude-issue-labels: gssoc23.
