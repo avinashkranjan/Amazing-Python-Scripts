@@ -1,15 +1,17 @@
-name: Mark stale pull requests
+name: Stale issues and pull requests
 
-# Marks pull requests with no activity for 7 days as stale, and closes them
-# 7 days later. Issues are left alone (same behaviour as before).
+# Issues:        marked "Stale" after 30 days without activity, closed 7 days later.
+# Pull requests: marked "Stale" after 14 days without activity, never closed.
+# Any new comment or update removes the "Stale" label.
 
 on:
   schedule:
     - cron: "30 1 * * *"
+  workflow_dispatch:
 
 permissions:
-  pull-requests: write
   issues: write
+  pull-requests: write
 
 jobs:
   stale:
@@ -18,12 +20,27 @@ jobs:
       - uses: actions/stale@v11
         with:
           repo-token: ${{ secrets.GITHUB_TOKEN }}
-          stale-pr-message: 'Due to inactivity this pull request has been marked as stale. It will be closed in 7 days unless there is new activity.'
-          close-pr-message: 'Closing this PR due to no activity. Feel free to reopen it when you are ready to continue.'
-          days-before-stale: 7
-          days-before-close: 7
-          days-before-issue-stale: -1
-          days-before-issue-close: -1
-          stale-pr-label: 'Stale'
-          close-pr-label: 'Stale-n-closed'
-          exempt-pr-labels: 'pinned,work-in-progress'
+          operations-per-run: 300
+
+          # Issues
+          days-before-issue-stale: 30
+          days-before-issue-close: 7
+          stale-issue-label: Stale
+          close-issue-reason: not_planned
+          stale-issue-message: >
+            This issue has had no activity for 30 days, so it has been marked as stale.
+            It will be closed in 7 days unless someone comments or updates it.
+          close-issue-message: >
+            Closing this issue after 37 days without activity.
+            Comment here if it is still relevant and a maintainer will reopen it.
+          exempt-issue-labels: pinned,hold,Urgent
+
+          # Pull requests: marked, never closed
+          days-before-pr-stale: 14
+          days-before-pr-close: -1
+          stale-pr-label: Stale
+          stale-pr-message: >
+            This pull request has had no activity for 14 days, so it has been marked as stale.
+            It will stay open; push a commit or leave a comment to remove the label.
+          exempt-pr-labels: pinned,hold,work-in-progress
+          exempt-draft-pr: true

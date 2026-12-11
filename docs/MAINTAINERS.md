@@ -84,17 +84,14 @@ then review the diff of `registry.json`.
 | `labeler.yml` | PRs | labels PRs `category: <Folder>`, `aps tool`, `documentation`, `dependencies`, `github-actions` (rules in `.github/labeler.yml`) |
 | `auto-assign.yml` | issue comments | `/assign` assigns the commenter, `/unassign` removes them |
 | `auto-comment.yml` | issues and PRs | welcome, assigned, closed and merged comments |
-| `stale.yml` | daily | marks PRs inactive for 7 days as stale and closes them 7 days later (issues untouched) |
-| `lock.yml`, `hacktoberfest.yml` | new issues | GSSoC-era issue locking; Hacktoberfest labels |
+| `stale.yml` | daily | issues: `Stale` after 30 days without activity, closed 7 days later; PRs: `Stale` after 14 days, never closed (drafts and `pinned`/`hold` are exempt) |
+| `hacktoberfest.yml` | new issues | Hacktoberfest labels |
 
 Other automation in `.github/`:
 
 - `dependabot.yml`: monthly grouped updates of the GitHub Actions versions.
 - `CODEOWNERS`: requests a review from the maintainer for changes to tooling (`amazing_scripts/`, `tools/`, `.github/`, `.husky/`).
 - `ISSUE_TEMPLATE/`: bug, feature, script addition, documentation and code-style forms. Blank issues are off, and security reports go to private advisories (`SECURITY.md`).
-
-> **Note:** `lock.yml` still locks every new issue unless it has the `gssoc23` label.
-> GSSoC'23 is over, so consider removing or updating this workflow.
 
 ## Git hooks
 
