@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📖 Usage guide
+    url: https://github.com/avinashkranjan/Amazing-Python-Scripts/blob/main/docs/USAGE.md
+    about: How to browse, search and run scripts with `aps`, plus troubleshooting.
+  - name: 🔐 Report a security vulnerability
+    url: https://github.com/avinashkranjan/Amazing-Python-Scripts/security/advisories/new
+    about: Please report security problems privately, not as a public issue.

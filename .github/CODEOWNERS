@@ -1,0 +1,10 @@
+# Reviewers requested automatically for changes to the shared tooling.
+# Script folders are reviewed by any maintainer.
+
+/amazing_scripts/            @avinashkranjan
+/tools/                      @avinashkranjan
+/tests/                      @avinashkranjan
+/.github/                    @avinashkranjan
+/.husky/                     @avinashkranjan
+/pyproject.toml              @avinashkranjan
+/package.json                @avinashkranjan

@@ -1,0 +1,3 @@
+{
+  "description": "Detects smoke in images using HOG features and an SVM classifier."
+}

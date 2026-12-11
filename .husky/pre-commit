@@ -1,0 +1,5 @@
+#!/usr/bin/env sh
+# Blocks large files, binaries and secrets, catches Python syntax errors, and
+# regenerates the script registry/docs. Logic: tools/hooks/pre_commit.py
+. "$(dirname "$0")/_run.sh"
+run_hook pre_commit.py

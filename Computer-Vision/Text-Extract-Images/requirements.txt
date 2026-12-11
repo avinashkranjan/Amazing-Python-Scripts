@@ -1,0 +1,2 @@
+pytesseract==0.3.6
+Pillow==13.0.0

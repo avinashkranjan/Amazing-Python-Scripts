@@ -1,0 +1,7 @@
+Keras==3.15.0
+keras-nightly==2.5.0.dev2021032900
+matplotlib==3.3.3
+numpy==1.22.0
+opencv-contrib-python==4.8.1.78
+opencv-python==4.8.1.78
+pygame==2.0.1
