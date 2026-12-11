@@ -1,0 +1,54 @@
+name: 🎨 Code Style
+description: Report formatting, linting or code-style problems (PEP 8, naming, dead code)
+title: '[Style]: '
+labels: ['enhancement', 'good first issue']
+body:
+- type: markdown
+  attributes:
+    value: |
+      The project follows [PEP 8](https://peps.python.org/pep-0008/). Pull requests are linted with pylint
+      (`.github/linters/.python-lint.yml`), and the pre-commit hook checks for syntax errors and undefined names.
+- type: input
+  id: location
+  attributes:
+    label: Where?
+    description: Script folder or file, e.g. `Scrapers/IMDB-Scraper/scraper.py`.
+  validations:
+    required: true
+- type: dropdown
+  id: kind
+  attributes:
+    label: Type of problem
+    multiple: true
+    options:
+      - PEP 8 / formatting
+      - Naming
+      - Unused code or imports
+      - Missing `if __name__ == "__main__":` guard
+      - Hard-coded paths or secrets
+      - Deprecated / Python 2 syntax
+      - Linter configuration
+      - Other
+  validations:
+    required: true
+- type: textarea
+  id: snippet
+  attributes:
+    label: Code snippet
+    description: The code in question. It is formatted as Python automatically.
+    render: python
+- type: textarea
+  id: proposal
+  attributes:
+    label: Suggested change
+    placeholder: How should it look instead, and why?
+  validations:
+    required: true
+- type: checkboxes
+  id: terms
+  attributes:
+    label: Record
+    options:
+      - label: I agree to follow this project's Code of Conduct
+        required: true
+      - label: I want to work on this issue

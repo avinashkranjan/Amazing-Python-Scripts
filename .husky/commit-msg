@@ -1,0 +1,4 @@
+#!/usr/bin/env sh
+# Asks for a descriptive commit subject. Logic: tools/hooks/commit_msg.py
+. "$(dirname "$0")/_run.sh"
+run_hook commit_msg.py "$1"

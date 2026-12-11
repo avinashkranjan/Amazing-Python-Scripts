@@ -1,0 +1,21 @@
+name: Label pull requests
+
+# Labels each PR with the categories it touches (see .github/labeler.yml).
+# pull_request_target is needed to label PRs from forks. The PR's code is
+# never checked out or run, so this is safe.
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/labeler@v5
+        with:
+          sync-labels: true

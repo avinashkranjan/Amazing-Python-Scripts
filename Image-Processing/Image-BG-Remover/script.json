@@ -1,0 +1,3 @@
+{
+  "description": "Removes the background from a photo with a PyTorch segmentation model."
+}

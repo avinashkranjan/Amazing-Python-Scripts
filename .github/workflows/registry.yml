@@ -1,0 +1,68 @@
+name: Registry & tests
+
+# Keeps the generated index (registry.json, SCRIPTS.md, category READMEs,
+# README categories table, docs/MIGRATION.md) in sync with the script
+# folders, and tests the `aps` package.
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  registry:
+    name: Generated files are up to date
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check registry
+        run: |
+          python tools/build_registry.py --check || {
+            echo "::error::Generated files are out of date. Run 'python tools/build_registry.py' and commit the result."
+            exit 1
+          }
+
+  scripts-compile:
+    name: Every script compiles
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile all scripts (syntax check, see issue #3259)
+        run: |
+          categories=$(python -c "from amazing_scripts.categories import CATEGORIES; print(' '.join(CATEGORIES))")
+          python -W ignore -m compileall -q $categories
+
+  tests:
+    name: Tests (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.8", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install
+        run: python -m pip install -e ".[dev]"
+      - name: Compile package
+        run: python -m compileall -q amazing_scripts tools
+      - name: Pytest
+        run: pytest -q
+      - name: CLI smoke test
+        run: |
+          aps --version
+          aps categories
+          aps search pdf merge -n 3
+          aps run Games/Hangman --dry-run
