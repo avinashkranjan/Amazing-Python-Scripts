@@ -32,7 +32,7 @@ MarkupSafe==2.1.2
 matplotlib-inline==0.1.6
 nest-asyncio==1.5.6
 numpy==1.23.5
-oauthlib==4.0.0
+oauthlib==4.0.1
 opt-einsum==3.3.0
 packaging==23.0
 pandas==1.5.3
