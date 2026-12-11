@@ -1,9 +1,9 @@
 beautifulsoup4==4.9.3
 bs4==0.0.1
-certifi==2023.7.22
+certifi==2026.10.18
 chardet==3.0.4
-idna==2.10
-lxml==4.9.1
-requests==2.31.0
-soupsieve==2.0.1
-urllib3==1.25.10
+idna==3.15
+lxml==6.1.0
+requests==2.33.0
+soupsieve==4.0.0
+urllib3==2.8.0
