@@ -1,283 +1,226 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Python</title>
-    <script src="https://kit.fontawesome.com/a076d05399.js"></script>
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      integrity="sha384-giJF6kkoqNQ00vy+HMDP7azOuL0xtbfIcaT9wjKHr8RbDVddVHyTfAAsrekwKmP1"
-      crossorigin="anonymous"
-    />
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amazing Python Scripts: 700+ ready-to-run Python scripts</title>
+  <meta name="description" content="A curated collection of 700+ Python scripts in 18 categories: automation, AI/ML, scrapers, bots, games, calculators and more. Browse, search and run any of them from one menu.">
+  <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://avinashranjan.com/Amazing-Python-Scripts/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
-    <!-- SEO ESSENTIALS -->
-    <meta 
-        name="robots" 
-        content="index, follow"
-    />
-    <meta 
-        name="language" 
-        content="en"
-    />
-    <meta 
-        name="revisit-after" 
-        content="7 days"
-    />
-    <meta 
-        name="distribution" 
-        content="global"
-    />
-    <meta 
-        name="geo.region" 
-        content="india"
-    />
-    <meta 
-        name="googlebot" 
-        content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
-    />
-    <meta 
-        http-equiv="content-language" 
-        content="en"
-    />
-    <meta 
-        name="description"
-        content="Explore a curated collection of amazing Python scripts from basics to advance, including automation tasks. Enhance your life as a developer and beat boredom by coding exhilarating scripts for PDF downloads and fun tasks like liking Instagram posts."
-    />
-    <meta 
-        name="keywords"
-        content="Python scripts, automation tasks, coding, developer utilities, PDF download, online source, Instagram liking, programming, boredom-busting, Python coding, script collection, developer's toolkit""
-    />
-    <link 
-        rel="canonical" 
-        href="https://amazing-python-scripts.pages.dev/"
-    />
-    <meta 
-        http-equiv="X-UA-Compatible" 
-        content="IE=edge" 
-    />
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://avinashranjan.com/Amazing-Python-Scripts/">
+  <meta property="og:title" content="Amazing Python Scripts">
+  <meta property="og:description" content="700+ Python scripts in 18 categories, runnable from one menu.">
+  <meta property="og:image" content="https://socialify.git.ci/avinashkranjan/Amazing-Python-Scripts/image?description=1&forks=1&language=1&owner=1&stargazers=1&theme=Light">
+  <meta name="twitter:card" content="summary_large_image">
 
-      
-  	<!-- Open Graph Essentials -->
-    <meta 
-        property="og:type" 
-        content="website" 
-    />
-    <meta 
-        name="og:author" 
-        content="avinashkranjan"
-    />
-    <meta 
-        property="og:url" 
-        content="https://icons.bookingjini.tech/" 
-    />
-    <meta 
-         property="og:site_name" 
-         content="avinashkranjan""
-    />
-    <meta 
-        name="og:title"
-        content="Amazing Python Scripts"
-    />
-    <meta 
-        name="og:description"
-        content="Explore a curated collection of amazing Python scripts from basics to advance, including automation tasks. Enhance your life as a developer and beat boredom by coding exhilarating scripts for PDF downloads and fun tasks like liking Instagram posts."
-    />
-    <meta 
-        property="og:image" 
-        content="https://socialify.git.ci/avinashkranjan/Amazing-Python-Scripts/image?description=1&forks=1&issues=1&language=1&logo=https%3A%2F%2Fuser-images.githubusercontent.com%2F55796944%2F104455539-7258a200-55cd-11eb-90dc-7c9981e73d72.png&owner=1&pulls=1&stargazers=1" 
-    />
-  
-    	<!-- Twitter Essentials -->
-    <meta 
-        name="twitter:card" 
-        content="iavinashranjan"
-    />
-    <meta 
-        name="twitter:site" 
-        content="iavinashranjan"
-    />
-    <meta 
-        name="twitter:image" 
-        content="https://socialify.git.ci/avinashkranjan/Amazing-Python-Scripts/image?description=1&forks=1&issues=1&language=1&logo=https%3A%2F%2Fuser-images.githubusercontent.com%2F55796944%2F104455539-7258a200-55cd-11eb-90dc-7c9981e73d72.png&owner=1&pulls=1&stargazers=1"
-    />
-    <meta 
-        property="twitter:url" 
-        content="https://amazing-python-scripts.pages.dev/" 
-    />
-    <meta 
-        property="twitter:title" 
-        content="Amazing Python Scripts" 
-    />
-    <meta
-        property="twitter:description"
-        content="Explore a curated collection of amazing Python scripts from basics to advance, including automation tasks. Enhance your life as a developer and beat boredom by coding exhilarating scripts for PDF downloads and fun tasks like liking Instagram posts."
-    />
-  
-    <!-- META END -->
-    
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" integrity="sha384-JcKb8q3iqJ61gNV9KGb8thSsNjpSL0n8PARn9HuZOnIxN0hoP+VmmDGMN5t9UJ0Z" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
-        integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w=="
-        crossorigin="anonymous" />
-    <link rel="stylesheet" href="css/home.css" />
-    <link rel="stylesheet" href="css/common.css" />
-    <link rel="stylesheet" href="css/darkMode.css" />
-  </head>
-  <body>
-    <header>
-      <!-- navbar -->
-      <nav class="navbar navbar-expand-lg navbar-light bg-transparent fixed-top" style="margin-top: 0;padding: 0;">
-        <div class="container-fluid">
-         
-          <img
-          src="https://github.com/avinashkranjan/Amazing-Python-Scripts/assets/98682478/3691f826-ca00-4baf-8bb9-8a4ad87d3a01"
-          class="fab fa-python"
-          style="
-          width: 250px;
-          height:37px;
-          margin-top: 12px ;
-          margin-bottom: 10px;
-          margin-left: 10px;
-          margin-right: 20px;
-          "
-          ><img/>
-          <button
-            class="navbar-toggler"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#navbarSupportedContent"
-            aria-controls="navbarSupportedContent"
-            aria-expanded="false"
-            aria-label="Toggle navigation"
-          >
-            <span class="navbar-toggler-icon"></span>
-          </button>
-          <div class="collapse navbar-collapse" id="navbarSupportedContent">
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-              <li class="nav-item">
-                <a class="nav-link active" aria-current="page" href="#">Home</a>
-              </li>
-              <li class="nav-item">
-                <a class="nav-link" href="scripts.html">Scripts</a>
-                <!-- <a class="nav-link" href="https://github.com/avinashkranjan/Amazing-Python-Scripts/blob/master/SCRIPTS.md">Scripts</a> -->
-              </li>
-              <li class="nav-item">
-                <a class="nav-link active" aria-current="page" href="page_contactUs.html">Contact Us</a>
-              </li>
-            </ul>
-          </div>
-          <div class="toggle-container mx-2" onclick="toggleDarkMode()">
-            <div class="toggle-circle"></div>
-          </div>
-        </div>
+  <script>
+    // Apply the saved theme before first paint, so the page never flashes.
+    (function () {
+      var t = localStorage.getItem("aps-theme");
+      if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#browse">Skip to scripts</a>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="./" aria-label="Amazing Python Scripts home">
+        <img src="assets/favicon.svg" alt="" width="28" height="28">
+        <span>Amazing Python Scripts</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#browse">Browse</a>
+        <a href="#get-started">Get started</a>
+        <a href="#contribute">Contribute</a>
       </nav>
-      <!-- header -->
-      <div onclick="topFunction()" id="top">
-        <img src="images/up-arrow.svg" alt="" width="70" height="70"  class="top" style="
-        position: fixed;
-        right: 0;
-        margin-right:10px;
-        padding: 10px;
-        border-radius: 50%;
-        background-color: greenyellow;
-        bottom: 20px;cursor: pointer;">
+      <div class="topbar__actions">
+        <a class="btn btn--ghost btn--sm" href="https://github.com/avinashkranjan/Amazing-Python-Scripts" rel="noopener">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          <span>GitHub</span>
+          <span class="stars" id="stars" hidden></span>
+        </a>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch colour theme">
+          <svg class="i-sun" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="i-moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+        </button>
       </div>
-      <div class="container">
-        <div class="row">
-          <div class="col-6 mx-auto mt-5 block">
-            
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Open source · MIT licensed</p>
+        <h1><span id="hero-count">700+</span> Python scripts,<br>sorted and ready to run.</h1>
+        <p class="lead">
+          Automate chores, scrape a site, build a bot, play a game or train a model.
+          Find a script, run it from one menu, then read its code and learn from it.
+        </p>
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="#browse">Browse scripts</a>
+          <a class="btn btn--ghost" href="#get-started">Get started</a>
+        </div>
+        <dl class="stats">
+          <div><dt>Scripts</dt><dd id="stat-scripts">715</dd></div>
+          <div><dt>Categories</dt><dd id="stat-categories">18</dd></div>
+          <div><dt>No install needed</dt><dd id="stat-nodeps">–</dd></div>
+          <div><dt>Contributors</dt><dd id="stat-contributors">700+</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="categories" aria-labelledby="categories-title">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 id="categories-title">Explore by category</h2>
+          <p>Every script lives in <code>&lt;Category&gt;/&lt;Script-Name&gt;/</code> in the repository.</p>
+        </div>
+        <div class="cat-grid" id="cat-grid"></div>
+      </div>
+    </section>
+
+    <section class="section section--browse" id="browse" aria-labelledby="browse-title">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 id="browse-title">All scripts</h2>
+          <p>Search by name, description, package or folder. Press <kbd>/</kbd> to jump to search.</p>
+        </div>
+
+        <div class="toolbar" role="search">
+          <div class="search">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input id="q" type="search" placeholder="Search 700+ scripts, e.g. pdf, instagram, snake…" autocomplete="off" aria-label="Search scripts">
+            <kbd class="search__hint" aria-hidden="true">/</kbd>
+          </div>
+          <div class="filters">
+            <label class="select">
+              <span class="sr-only">Category</span>
+              <select id="category"><option value="">All categories</option></select>
+            </label>
+            <div class="chips" role="group" aria-label="Filter by type">
+              <button type="button" class="chip" data-tag="nodeps" aria-pressed="false">No dependencies</button>
+              <button type="button" class="chip" data-tag="gui" aria-pressed="false">GUI</button>
+              <button type="button" class="chip" data-tag="notebook" aria-pressed="false">Notebook</button>
+              <button type="button" class="chip" data-tag="web" aria-pressed="false">Web app</button>
+            </div>
           </div>
         </div>
-      </div>
-    </header>
-    <!-- introduction -->
-    <div class="container mt-5">
-        <div class="row">
-   
-            <div class="col-5">
-                <div class="image-part">
-           
-            </div>
-            <div class="col-1">
 
+        <div class="results-bar">
+          <p id="count" aria-live="polite">Loading scripts…</p>
+          <div class="results-bar__actions">
+            <button type="button" class="link-btn" id="random">Surprise me</button>
+            <button type="button" class="link-btn" id="clear" hidden>Clear filters</button>
+          </div>
+        </div>
+
+        <ul class="grid" id="grid" aria-label="Scripts"></ul>
+
+        <div class="empty" id="empty" hidden>
+          <p class="empty__title">No scripts match.</p>
+          <p>Try a shorter search, another category, or
+            <a href="https://github.com/avinashkranjan/Amazing-Python-Scripts/issues/new?template=script-addition.yml" rel="noopener">suggest a script</a>.</p>
+        </div>
+        <div class="more">
+          <button type="button" class="btn btn--ghost" id="more" hidden>Show more</button>
+        </div>
+        <p class="error" id="error" hidden>
+          The script list could not be loaded. You can browse it on GitHub in
+          <a href="https://github.com/avinashkranjan/Amazing-Python-Scripts/blob/main/SCRIPTS.md">SCRIPTS.md</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="get-started" aria-labelledby="start-title">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 id="start-title">Get started</h2>
+          <p>You need Python 3.10 or newer and git. The <code>aps</code> tool itself has no dependencies.</p>
+        </div>
+        <ol class="steps">
+          <li class="step">
+            <h3>Clone and install</h3>
+            <div class="code"><pre><code>git clone https://github.com/avinashkranjan/Amazing-Python-Scripts.git
+cd Amazing-Python-Scripts
+pip install -e .</code></pre><button class="copy" type="button" aria-label="Copy commands">Copy</button></div>
+          </li>
+          <li class="step">
+            <h3>Open the menu</h3>
+            <div class="code"><pre><code>aps</code></pre><button class="copy" type="button" aria-label="Copy command">Copy</button></div>
+            <p>Pick a category, then a script, then <b>Run</b>, <b>Run in its own venv</b>, <b>Read README</b> or <b>Open folder</b>.</p>
+          </li>
+          <li class="step">
+            <h3>Or run one directly</h3>
+            <div class="code"><pre><code>aps search pdf
+aps run PDF-Merger --venv</code></pre><button class="copy" type="button" aria-label="Copy commands">Copy</button></div>
+            <p><code>--venv</code> installs the script's packages into its own virtual environment, so scripts never clash.</p>
+          </li>
+        </ol>
+        <p class="note">
+          Prefer Python? <code>from amazing_scripts import Catalog, run</code>.
+          Full guide: <a href="https://github.com/avinashkranjan/Amazing-Python-Scripts/blob/main/docs/USAGE.md">docs/USAGE.md</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="contribute" aria-labelledby="contribute-title">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 id="contribute-title">Contribute</h2>
+          <p>Built by hundreds of contributors. Your script could be next.</p>
+        </div>
+        <div class="cards3">
+          <a class="tile" href="https://github.com/avinashkranjan/Amazing-Python-Scripts/blob/main/CONTRIBUTING.md">
+            <h3>Add a script</h3>
+            <p>Put it in the right category folder with a README and a requirements file. The guide walks you through it.</p>
+            <span class="tile__go">Read the contributing guide →</span>
+          </a>
+          <a class="tile" href="https://github.com/avinashkranjan/Amazing-Python-Scripts/issues/new/choose">
+            <h3>Report a problem</h3>
+            <p>A script crashes, a README is wrong, or a link is broken? Open an issue with the matching form.</p>
+            <span class="tile__go">Open an issue →</span>
+          </a>
+          <a class="tile" href="https://github.com/avinashkranjan/Amazing-Python-Scripts/discussions">
+            <h3>Ask or share an idea</h3>
+            <p>Questions, ideas for new scripts and show-and-tell go in Discussions.</p>
+            <span class="tile__go">Join the discussion →</span>
+          </a>
+        </div>
+
+        <div class="people">
+          <div class="people__head">
+            <h3>Contributors</h3>
+            <input id="people-q" type="search" placeholder="Find a contributor" aria-label="Find a contributor" autocomplete="off">
+          </div>
+          <ul class="avatars" id="avatars" aria-label="Contributors"></ul>
+          <p class="people__more">
+            <a href="https://github.com/avinashkranjan/Amazing-Python-Scripts/graphs/contributors" rel="noopener">See everyone on GitHub →</a>
+          </p>
         </div>
       </div>
-      <div class="col-6">
-        <h3 id="intro-heading">Introduction📑 </h3>
-        <h6 id="intro">A curated collection of Amazing Python scripts from Basics to Advance with automation task
-          scripts. This is your Personal space to find or add any new script that can make Life Easier for you, as a
-          Developer, and find a utility of coding to burst out of boredom. Get started with coding exhilarating scripts
-          that you can use to download PDFs from an Online Source or just to randomly like everyone's Instagram Post.
-        </h6>
-      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p>© 2020–<span id="year">2026</span> Avinash Kumar Ranjan and contributors · <a href="https://github.com/avinashkranjan/Amazing-Python-Scripts/blob/main/LICENSE">MIT License</a></p>
+      <nav aria-label="Footer">
+        <a href="https://github.com/avinashkranjan/Amazing-Python-Scripts">Repository</a>
+        <a href="https://github.com/avinashkranjan/Amazing-Python-Scripts/blob/main/SCRIPTS.md">Script index</a>
+        <a href="https://github.com/avinashkranjan/Amazing-Python-Scripts/blob/main/docs/USAGE.md">Usage guide</a>
+        <a href="https://github.com/avinashkranjan/Amazing-Python-Scripts/blob/main/.github/SECURITY.md">Security</a>
+      </nav>
     </div>
-  </div>
-  <br>
-  <br>
-  <hr>
-  <!-- contributors section -->
-  <div class="contri">
-    <div class="container mt-5 mb-2">
-      <div class="row">
-        <div class=" col-6 mx-auto my-4" style="text-align: center; ">
-          <h1 style="font-weight: 500;text-decoration: underline;">✨Contributors&nbsp;List✨</h1>
-        </div>
-        <input class="form-control me-2" id="search-contributor" type="search" placeholder="Search Contributors!"
-          aria-label="Search" />
-      </div>
-      <br>
-      <div id="contributors-holder" class="row">
-      </div>
-    </div>
-  </div>
-  <i class="fa fa-python" style="font-size: 20px; color: rgb(196, 248, 73)"></i>
-  <!-- footer -->
-  <div class="footer">
+  </footer>
 
-    <div id="button"></div>
-    <div id="container">
-      <!-- <div id="cont">
-                <div class="footer_center"> -->
-      <div class="row">
-        <div class="col-4" id="section-1">
-          <h6>Want to get started?</h6>
-          <a href="scripts.html" class="btn btn-outline-light btn-sm" role="button">Scripts</a>
-        </div>
-        <div class="col-4" id="section-2">
-          <h6>Contribute?</h6>
-          <a href="https://github.com/avinashkranjan/Amazing-Python-Scripts/blob/master/CONTRIBUTING.md"
-            class="btn btn-outline-light btn-sm" role="button">Contributors Guide</a>
-        </div>
-        <div class="col-4" id="section-3">
-
-          <p>&copy; 2021 Something. All rights reserved.</p>
-          <span>Made with <span class="heart">♥</span></span>
-        </div>
-        <!-- </div>
-                </div> -->
-      </div>
-      <!-- <div class="row">
-            <div class="col-9 mx-auto">
-                <span>
-                <img src="https://forthebadge.com/images/badges/built-by-developers.svg" alt="">
-                <img src="https://forthebadge.com/images/badges/built-with-love.svg" alt="">
-                <img src="https://forthebadge.com/images/badges/built-with-swag.svg" alt="">
-                <p>&copy; 2021 Something. All rights reserved.</p> 
-                  <span>Made with <span class="heart">♥</span></span> 
-                 <img src="https://forthebadge.com/images/badges/made-with-python.svg" alt="">
-            </div> -->
-
-    </div>
-    <script type="text/javascript" src="datastore.json"></script>
-    <script type="text/javascript" src="js/contributors.js"></script>
-
-    <script src="js/mode.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/js/bootstrap.bundle.min.js"
-      integrity="sha384-ygbV9kiqUc6oa4msXn9868pTtWMgiQaeYH7/t7LECLbyPA2x65Kgf80OJFdroafW"
-      crossorigin="anonymous"
-    ></script>
-    <script src="js/common.js"></script>
-  </body>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
 </html>
