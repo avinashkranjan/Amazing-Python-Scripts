@@ -6,5 +6,5 @@ lxml==4.9.1
 PySocks==1.7.1
 requests==2.31.0
 snscrape==0.3.4
-soupsieve==2.2
+soupsieve==4.0
 urllib3==1.26.5
