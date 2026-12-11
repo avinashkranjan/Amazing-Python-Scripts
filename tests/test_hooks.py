@@ -42,7 +42,7 @@ def test_blocked_names(path, blocked):
     ("-----BEGIN RSA " + "PRIVATE KEY-----", "private key"),  # split so the hook ignores it
 ])
 def test_secret_patterns_match(line, kind):
-    assert any(label == kind and rx.search(line) for label, rx in pre_commit.SECRETS)
+    assert any(label == kind and rx.search(line) for label, rx in pre_commit.LEAK_PATTERNS)
 
 
 @pytest.mark.parametrize("line", [
@@ -51,7 +51,7 @@ def test_secret_patterns_match(line, kind):
     "password = getpass()",
 ])
 def test_secret_patterns_ignore_placeholders(line):
-    assert not any(rx.search(line) for _, rx in pre_commit.SECRETS)
+    assert not any(rx.search(line) for _, rx in pre_commit.LEAK_PATTERNS)
 
 
 @pytest.mark.parametrize("message, ok", [

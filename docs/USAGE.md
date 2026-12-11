@@ -21,7 +21,7 @@ pip install -e .
 ```
 
 This installs two equivalent commands, `aps` and `amazing-scripts`. `python -m amazing_scripts` works too.
-The tool uses only the Python standard library and needs Python 3.8 or newer.
+The tool uses only the Python standard library and needs Python 3.10 or newer.
 Individual scripts have their own requirements.
 
 ## Interactive menu

@@ -8,7 +8,7 @@ dynamic = ["version"]
 description = "Browse, search and run 700+ Python scripts from a menu, the command line or Python."
 readme = "README.md"
 license = { text = "MIT" }
-requires-python = ">=3.8"
+requires-python = ">=3.10"
 authors = [{ name = "Avinash Ranjan" }]
 keywords = ["scripts", "automation", "menu", "cli", "collection", "hacktoberfest"]
 classifiers = [

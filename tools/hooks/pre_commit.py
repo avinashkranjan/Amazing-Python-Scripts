@@ -31,7 +31,7 @@ BLOCKED_NAMES = re.compile(
     r"(^|/)(\.env(\.[\w-]+)?|credentials\.json|token\.json|id_rsa|id_ed25519|"
     r"[^/]*\.(exe|dll|pem|p12|pfx|keystore)|chromedriver[^/]*|geckodriver[^/]*)$", re.I)
 ALLOWED_NAMES = re.compile(r"(^|/)\.env\.(example|sample|template)$", re.I)
-SECRETS = [
+LEAK_PATTERNS = [
     ("AWS access key", re.compile(r"\bAKIA[0-9A-Z]{16}\b")),
     ("GitHub token", re.compile(
         r"\b(ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{36,}\b|\bgithub_pat_[A-Za-z0-9_]{50,}")),
@@ -87,7 +87,8 @@ def check_files(files: List[str], all_paths: List[str]) -> List[str]:
     return problems
 
 
-def check_secrets() -> List[str]:
+def check_leaks() -> List[str]:
+    """Report the file and the *kind* of credential found; never the matched text."""
     problems = []
     current = ""
     diff = git("diff", "--cached", "-U0", "--no-color", "--find-renames", "--diff-filter=ACMR")
@@ -95,7 +96,7 @@ def check_secrets() -> List[str]:
         if line.startswith("+++ b/"):
             current = line[6:]
         elif line.startswith("+") and not line.startswith("+++"):
-            for label, pattern in SECRETS:
+            for label, pattern in LEAK_PATTERNS:
                 if pattern.search(line):
                     problems.append(f"{current}: looks like a {label}. Read it from an "
                                     "environment variable instead")
@@ -151,7 +152,7 @@ def main() -> int:
     files, all_paths = staged_files(), staged_files(include_renames=True)
     if not all_paths:
         return 0
-    problems = check_files(files, all_paths) + check_secrets() + check_python(files)
+    problems = check_files(files, all_paths) + check_leaks() + check_python(files)
     if not problems:
         problems = refresh_registry(all_paths)
     if problems:
