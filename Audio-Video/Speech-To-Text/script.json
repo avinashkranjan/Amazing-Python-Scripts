@@ -1,0 +1,3 @@
+{
+  "description": "Listens to your microphone and prints what you said using SpeechRecognition."
+}

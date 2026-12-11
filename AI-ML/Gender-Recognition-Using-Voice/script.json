@@ -1,0 +1,3 @@
+{
+  "description": "Notebook that predicts a speaker’s gender from acoustic voice features with scikit-learn."
+}

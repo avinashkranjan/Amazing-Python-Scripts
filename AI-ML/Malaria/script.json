@@ -1,0 +1,3 @@
+{
+  "description": "Classifies a blood-cell image as malaria-infected or healthy with a trained TensorFlow model."
+}

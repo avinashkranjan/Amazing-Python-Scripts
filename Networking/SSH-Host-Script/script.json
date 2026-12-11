@@ -1,0 +1,3 @@
+{
+  "description": "Adds a host entry to your ~/.ssh/config from command-line arguments."
+}

@@ -1,0 +1,15 @@
+{
+  "name": "amazing-python-scripts",
+  "private": true,
+  "description": "Git hooks (Husky) for the Amazing-Python-Scripts repository. The project itself is Python; see pyproject.toml.",
+  "license": "MIT",
+  "scripts": {
+    "prepare": "husky",
+    "registry": "python3 tools/build_registry.py",
+    "registry:check": "python3 tools/build_registry.py --check",
+    "test": "python3 -m pytest -q"
+  },
+  "devDependencies": {
+    "husky": "^9.1.7"
+  }
+}

@@ -1,0 +1,7 @@
+#!/usr/bin/env sh
+# Last check before pushing: generated files must be up to date, so CI passes.
+. "$(dirname "$0")/_run.sh"
+[ -n "$SKIP_HOOKS" ] && exit 0
+PY=$(aps_python) || exit 0
+"$PY" -c 'import sys; sys.exit(sys.version_info < (3, 10))' || { echo "⚠️  Python 3.10+ needed for the registry check; skipping."; exit 0; }
+exec "$PY" tools/build_registry.py --check
