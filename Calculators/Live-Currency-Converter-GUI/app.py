@@ -2,8 +2,9 @@ import tkinter as tk
 from tkinter import messagebox
 import requests
 
-BASE_URL = "http://api.exchangeratesapi.io/v1/latest"
-API_KEY = "Your API Key"
+# Keyless endpoint with the exchangeratesapi.io response shape (EUR-based ECB
+# reference rates), so the script works without signing up for a key.
+BASE_URL = "https://allratestoday.com/api/compat/exchangeratesapi/latest"
 
 
 class CurrencyConverterApp:
@@ -38,12 +39,14 @@ class CurrencyConverterApp:
         self.convert_button.pack()
 
     def get_rates(self):
-        payload = {"access_key": API_KEY}
-
-        response = requests.get(url=BASE_URL, params=payload)
+        response = requests.get(url=BASE_URL, timeout=10)
+        response.raise_for_status()
         data = response.json()
 
-        return data.get("rates")
+        rates = dict(data.get("rates") or {})
+        # The base currency is not listed in "rates"; add it so EUR works too.
+        rates[data.get("base", "EUR")] = 1.0
+        return rates
 
     def get_currency(self, currency, rates):
         currency = currency.upper()
