@@ -2,7 +2,7 @@
 appdirs==1.4.4          #1.4.3
 certifi==2026.10.18     #2018.1.18
 chardet==3.0.4          # up to date
-Django==5.2.17           #1.1
+Django==5.2.20           #1.1
 pytest-django
 pytest-pythonpath
 django-widget-tweaks==1.4.8 #1.4.1
