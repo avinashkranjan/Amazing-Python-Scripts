@@ -39,7 +39,7 @@ class CurrencyConverterApp:
         self.convert_button.pack()
 
     def get_rates(self):
-        response = requests.get(url=BASE_URL, timeout=10)
+        response = requests.get(url=BASE_URL, timeout=(5, 10))
         response.raise_for_status()
         data = response.json()
 
@@ -64,10 +64,19 @@ class CurrencyConverterApp:
 
         to_currency = self.to_currency_entry.get()
 
-        rates = self.get_rates()
+        try:
+            rates = self.get_rates()
+        except requests.RequestException as exc:
+            messagebox.showerror(
+                "Rates unavailable", f"Could not fetch exchange rates: {exc}")
+            return
 
-        from_rate = self.get_currency(from_currency, rates)
-        to_rate = self.get_currency(to_currency, rates)
+        try:
+            from_rate = self.get_currency(from_currency, rates)
+            to_rate = self.get_currency(to_currency, rates)
+        except ValueError as exc:
+            messagebox.showerror("Unknown currency", str(exc))
+            return
 
         conversion = round((to_rate / from_rate) * amount, 2)
 
