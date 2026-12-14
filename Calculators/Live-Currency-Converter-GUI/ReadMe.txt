@@ -6,4 +6,4 @@ Reqiurements:
 pip install requests
 
 Note:
-Replace "YOUR_API_KEY" in the script with your actual API key. You can obtain an API key from the exchange rates API provider.
+No API key is needed. Rates are the European Central Bank reference rates (about 30 currencies), updated once per working day.
