@@ -66,7 +66,9 @@ aps run Download-Page-As-PDF --venv -- https://example.com
 **How scripts run.** `aps` starts the script's entry file with the chosen Python. The working
 directory is the entry file's folder, so scripts that open files next to themselves still work.
 Notebooks open with `python -m notebook <file>`. Django projects run `manage.py runserver` when
-you give no arguments. Use `--dry-run` to print the command without running it.
+you give no arguments. Use `--dry-run` to print the command without fetching the script,
+installing dependencies, or running it. If the script is missing locally, the preview shows the
+cache path a regular run would use.
 
 ## Dependencies and virtual environments
 
@@ -125,7 +127,7 @@ Main types:
 3. the folder the package is installed from (an editable install)
 4. `<cache>/repo`, a sparse checkout made by `aps fetch`
 
-If the script is not found, `aps run` and `aps fetch` clone the repository **sparsely**
+If the script is not found, `aps run` (without `--dry-run`) and `aps fetch` clone the repository **sparsely**
 (`git clone --filter=blob:none --sparse`), check out only that script's folder, and reuse the
 checkout next time. This needs `git`.
 
