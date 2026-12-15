@@ -156,6 +156,31 @@ def test_cli_run_dry_run_passes_args_after_double_dash(capsys):
     assert "Password-Generator" in out
 
 
+@pytest.mark.parametrize("dependency_options", [(), ("--venv",), ("--install",)])
+def test_cli_run_dry_run_with_empty_cache(catalog, capsys, monkeypatch, tmp_path, dependency_options):
+    script = catalog.get("PDF-Documents/Text-File-Analyzer")
+    cache = tmp_path / "empty cache"
+
+    monkeypatch.setenv("APS_CACHE", str(cache))
+    monkeypatch.setattr(runner, "find_repo_root", lambda: None)
+
+    def unexpected_side_effect(*args, **kwargs):
+        pytest.fail("Dry-run attempted to fetch, install, or execute")
+
+    monkeypatch.setattr(runner, "fetch", unexpected_side_effect)
+    monkeypatch.setattr(runner, "ensure_venv", unexpected_side_effect)
+    monkeypatch.setattr(runner, "install", unexpected_side_effect)
+    monkeypatch.setattr(runner.subprocess, "call", unexpected_side_effect)
+    assert cli.main(["run", script.id, "--dry-run", *dependency_options]) == 0
+
+    output = capsys.readouterr()
+    expected_entry = cache / "repo" / script.path / script.entry
+
+    assert f'"{expected_entry}"' in output.out
+    assert output.err == ""
+    assert not cache.exists()
+
+
 def test_cli_rejects_unknown_category(capsys):
     with pytest.raises(SystemExit):
         cli.main(["list", "-c", "nope"])

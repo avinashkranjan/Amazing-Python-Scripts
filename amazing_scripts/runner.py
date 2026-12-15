@@ -147,9 +147,16 @@ def run(script: Script, args: Sequence[str] = (), *, venv: bool = False,
     """Run ``script`` and return its exit code.
 
     The working directory is the folder of the entry file, so scripts that
-    open files next to themselves keep working.
+    open files next to themselves keep working. A dry run only prints the
+    command, using the expected cache path if the script is unavailable locally.
     """
-    folder = locate(script, log=log)
+    if dry_run:
+        try:
+            folder = locate(script, auto_fetch=False, log=log)
+        except FileNotFoundError:
+            folder = cache_dir() / "repo" / script.path
+    else:
+        folder = locate(script, log=log)
     py = python or sys.executable
     if venv:
         py = str(ensure_venv(script, folder, log)

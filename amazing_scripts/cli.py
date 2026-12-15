@@ -95,7 +95,7 @@ def build_parser() -> argparse.ArgumentParser:
     rn.add_argument(
         "--python", help="Python interpreter to use (default: this one)")
     rn.add_argument("--dry-run", action="store_true",
-                    help="print the command without running it")
+                    help="print the command without fetching, installing, or running anything")
 
     rd = sub.add_parser("random", help="pick a random script")
     rd.add_argument("-c", "--category", type=_category)
