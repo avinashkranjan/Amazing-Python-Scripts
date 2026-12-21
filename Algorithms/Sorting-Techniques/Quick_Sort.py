@@ -9,21 +9,29 @@ LinkedIn: agarwal-himanshu (https://linkedin.com/in/agarwal-himanshu)
 
 
 def quicksort(a, start, end):
+    if start >= end:
+        return
+
     i = start
     j = end
-    pivot = start
-    while i < j:
-        while a[i] < a[pivot]:
+    pivot_value = a[(start + end) // 2]
+    while i <= j:
+        while i <= j and a[i] < pivot_value:
             i += 1
-        while a[j] > a[pivot]:
-            j -= 1
-        if i < j:
-            a[i], a[j] = a[j], a[i]
-    if i < end:
-        quicksort(a, i+1, end)
-    if j > start:
-        quicksort(a, start, j-1)
 
+        while i <= j and a[j] > pivot_value:
+            j -= 1
+
+        if i <= j:
+            a[i], a[j] = a[j], a[i]
+            i += 1
+            j -= 1
+
+    if i < end:
+        quicksort(a, i, end)
+
+    if j > start:
+        quicksort(a, start, j)
 
 a = []
 size = int(input('Enter size of array: '))
@@ -36,3 +44,4 @@ print('Elements are: ', a)
 
 quicksort(a, 0, len(a)-1)
 print('After sorting elements are: ', a)
+
