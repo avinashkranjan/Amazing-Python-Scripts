@@ -14,9 +14,7 @@ def quicksort(a, start, end):
 
     i = start
     j = end
-    pivot = start
-    pivot_value = a[pivot]
-
+    pivot_value = a[(start + end) // 2]
     while i <= j:
         while i <= j and a[i] < pivot_value:
             i += 1
@@ -46,3 +44,4 @@ print('Elements are: ', a)
 
 quicksort(a, 0, len(a)-1)
 print('After sorting elements are: ', a)
+
